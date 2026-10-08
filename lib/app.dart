@@ -2,13 +2,14 @@
 //
 // Uygulamanın kök widget'ı.
 //
-// MaterialApp burada yapılandırılır: tema (açık/koyu), tema modu ve ilk
-// ekran. Rota tanımları (Faz 2'nin devamı) ve Provider kayıtları
-// (ViewModel'ler geldikçe) de ileride bu dosyaya eklenecek.
+// MaterialApp burada yapılandırılır: tema (açık/koyu), tema modu,
+// yerelleştirme (Türkçe) ve ilk ekran. Rota tanımları (Faz 3) ve Provider
+// kayıtları (ViewModel'ler geldikçe) de ileride bu dosyaya eklenecek.
 
 import 'package:flutter/material.dart';
 
 import 'core/theme/app_theme.dart';
+import 'l10n/app_localizations.dart';
 import 'views/common/theme_preview_screen.dart';
 
 /// SmartDose uygulamasının kök widget'ı.
@@ -18,7 +19,8 @@ class SmartDoseApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'SmartDose',
+      // Başlık, yerelleştirme dosyasından okunur (görev yöneticisinde görünür).
+      onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
 
       // Sağ üst köşedeki "DEBUG" bandını kapatır.
       debugShowCheckedModeBanner: false,
@@ -28,6 +30,11 @@ class SmartDoseApp extends StatelessWidget {
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
       themeMode: ThemeMode.system,
+
+      // Yerelleştirme: metinler, tarih biçimleri ve sistem bileşenleri
+      // (saat seçici vb.) .arb dosyalarındaki dillere göre çalışır.
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
 
       // Geçici: temayı doğrulamak için önizleme ekranı. Gerçek ilk ekran
       // (açılış / giriş) geldiğinde değiştirilecek.

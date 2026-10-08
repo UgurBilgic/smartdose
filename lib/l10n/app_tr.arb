@@ -1,0 +1,43 @@
+{
+  "@@locale": "tr",
+
+  "appTitle": "SmartDose",
+  "@appTitle": {
+    "description": "Uygulamanın adı. Görev yöneticisinde ve sistem ekranlarında görünür."
+  },
+
+  "today": "Bugün",
+  "@today": {
+    "description": "Günün dozlarını gösteren ana sekmenin başlığı."
+  },
+
+  "doseStatusTaken": "Alındı",
+  "@doseStatusTaken": {
+    "description": "Doz zamanında alındığında gösterilen durum etiketi."
+  },
+
+  "doseStatusSkipped": "Atlandı",
+  "@doseStatusSkipped": {
+    "description": "Kullanıcı dozu bilinçli olarak atladığında gösterilen durum etiketi."
+  },
+
+  "doseStatusMissed": "Kaçırıldı",
+  "@doseStatusMissed": {
+    "description": "Doz saati geçip işlem yapılmadığında gösterilen durum etiketi."
+  },
+
+  "doseStatusPending": "Bekliyor",
+  "@doseStatusPending": {
+    "description": "Doz saati henüz gelmediğinde gösterilen durum etiketi."
+  },
+
+  "actionTake": "Aldım",
+  "@actionTake": {
+    "description": "Dozu aldığını işaretleyen butonun yazısı."
+  },
+
+  "actionSkip": "Atla",
+  "@actionSkip": {
+    "description": "Dozu atlamayı işaretleyen butonun yazısı."
+  }
+}
