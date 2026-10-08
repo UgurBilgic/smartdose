@@ -1,19 +1,26 @@
-// lib/main.dart
-//
-// Uygulamanın başlangıç noktası.
-//
-// Bu dosya bilinçli olarak sade tutulur: yalnızca Flutter altyapısını hazırlar
-// ve kök widget'ı çalıştırır. Uygulamanın asıl yapılandırması app.dart
-// dosyasındadır. Firebase gibi asenkron başlatmalar (Faz 3) buraya,
-// runApp'ten önce eklenecek.
+/// main.dart
+///
+/// Uygulamanın giriş noktasıdır.
+/// Flutter motorunu hazırlar, Firebase'i başlatır ve kök widget olan
+/// [SmartDoseApp]'i çalıştırır.
+library;
 
-import 'package:flutter/material.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter/widgets.dart';
 
 import 'app.dart';
+import 'firebase_options.dart';
 
-void main() {
-  // Uygulama başlamadan önce yapılacak platform çağrıları için gereklidir.
+Future<void> main() async {
+  // Firebase gibi platform kanallarını kullanmadan önce motorun
+  // hazır olması gerekir.
   WidgetsFlutterBinding.ensureInitialized();
+
+  // FlutterFire CLI'nin ürettiği platform ayarlarıyla Firebase başlatılır.
+  // Başlatma tamamlanmadan arayüz çalıştırılmaz.
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
 
   runApp(const SmartDoseApp());
 }

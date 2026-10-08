@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "18513887215",
+    "project_id": "smartdose-f2383",
+    "storage_bucket": "smartdose-f2383.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:18513887215:android:44947d07c497af945ac01a",
+        "android_client_info": {
+          "package_name": "com.smartdose.smartdose"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBysduosWGm4X860e7apPITBFsp5z4yJqQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
