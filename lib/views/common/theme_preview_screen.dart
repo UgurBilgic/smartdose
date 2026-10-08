@@ -4,12 +4,18 @@
 // için kullanılır. Başlıkları, butonları, kartı, metin alanını ve dört doz
 // durumu etiketini gösterir. Temayı doğruladıktan sonra silinecek.
 //
+// Doz durumu ve buton metinleri yerelleştirme dosyasından (.arb) okunur;
+// yalnızca bu geçici ekrana özel başlıklar düz yazıdır, çünkü ekranla
+// birlikte silinecekler.
+//
 // Üst çubuk (saat/pil alanı) çakışmasını AppBar kendisi yönetir; gövde ise
 // SafeArea içinde olduğu için alt gezinme çubuğuna da taşmaz.
 
 import 'package:flutter/material.dart';
 
 import '../../core/theme/status_colors.dart';
+import '../../l10n/app_localizations.dart';
+import 'widgets/status_chip.dart';
 
 /// Tema önizleme ekranı (geçici).
 class ThemePreviewScreen extends StatelessWidget {
@@ -19,6 +25,7 @@ class ThemePreviewScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     final status = StatusColors.of(context);
+    final l10n = AppLocalizations.of(context);
 
     return Scaffold(
       appBar: AppBar(title: const Text('Tema önizleme')),
@@ -26,9 +33,12 @@ class ThemePreviewScreen extends StatelessWidget {
         child: ListView(
           padding: const EdgeInsets.all(16),
           children: [
-            Text('Bugün', style: textTheme.headlineMedium),
+            Text(l10n.today, style: textTheme.headlineMedium),
             const SizedBox(height: 4),
-            Text('Gövde yazısı en az 16 sp okunur.', style: textTheme.bodyMedium),
+            Text(
+              'Gövde yazısı en az 16 sp okunur.',
+              style: textTheme.bodyMedium,
+            ),
             const SizedBox(height: 16),
 
             // Örnek ilaç kartı.
@@ -47,14 +57,14 @@ class ThemePreviewScreen extends StatelessWidget {
                         Expanded(
                           child: FilledButton(
                             onPressed: () {},
-                            child: const Text('Aldım'),
+                            child: Text(l10n.actionTake),
                           ),
                         ),
                         const SizedBox(width: 8),
                         Expanded(
                           child: OutlinedButton(
                             onPressed: () {},
-                            child: const Text('Atla'),
+                            child: Text(l10n.actionSkip),
                           ),
                         ),
                       ],
@@ -72,23 +82,23 @@ class ThemePreviewScreen extends StatelessWidget {
               spacing: 8,
               runSpacing: 8,
               children: [
-                _StatusChip(
-                  label: 'Alındı',
+                StatusChip(
+                  label: l10n.doseStatusTaken,
                   icon: Icons.check,
                   colors: status.taken,
                 ),
-                _StatusChip(
-                  label: 'Atlandı',
+                StatusChip(
+                  label: l10n.doseStatusSkipped,
                   icon: Icons.skip_next,
                   colors: status.skipped,
                 ),
-                _StatusChip(
-                  label: 'Kaçırıldı',
+                StatusChip(
+                  label: l10n.doseStatusMissed,
                   icon: Icons.error_outline,
                   colors: status.missed,
                 ),
-                _StatusChip(
-                  label: 'Bekliyor',
+                StatusChip(
+                  label: l10n.doseStatusPending,
                   icon: Icons.schedule,
                   colors: status.pending,
                 ),
@@ -102,45 +112,6 @@ class ThemePreviewScreen extends StatelessWidget {
             ),
           ],
         ),
-      ),
-    );
-  }
-}
-
-/// Renk + ikon + yazı ile durum gösteren etiket.
-/// Durum yalnızca renge bağlı değildir (renk körlüğüne uygun).
-class _StatusChip extends StatelessWidget {
-  const _StatusChip({
-    required this.label,
-    required this.icon,
-    required this.colors,
-  });
-
-  final String label;
-  final IconData icon;
-  final StatusColorPair colors;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-      decoration: BoxDecoration(
-        color: colors.background,
-        borderRadius: BorderRadius.circular(20),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icon, size: 18, color: colors.foreground),
-          const SizedBox(width: 6),
-          Text(
-            label,
-            style: TextStyle(
-              color: colors.foreground,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-        ],
       ),
     );
   }
