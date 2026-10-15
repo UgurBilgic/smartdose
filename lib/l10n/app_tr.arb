@@ -39,5 +39,202 @@
   "actionSkip": "Atla",
   "@actionSkip": {
     "description": "Dozu atlamayı işaretleyen butonun yazısı."
+  },
+
+  "loading": "Yükleniyor",
+  "@loading": {
+    "description": "Yükleme göstergesinin ekran okuyucu etiketi."
+  },
+
+  "signOut": "Çıkış yap",
+  "@signOut": {
+    "description": "Oturumu kapatan butonun yazısı."
+  },
+
+  "retry": "Tekrar dene",
+  "@retry": {
+    "description": "Başarısız bir işlemi yeniden deneyen butonun yazısı."
+  },
+
+  "emailLabel": "E-posta",
+  "@emailLabel": {
+    "description": "E-posta alanının etiketi (giriş ve kayıt formları)."
+  },
+
+  "passwordLabel": "Şifre",
+  "@passwordLabel": {
+    "description": "Şifre alanının etiketi (giriş ve kayıt formları)."
+  },
+
+  "confirmPasswordLabel": "Şifre tekrarı",
+  "@confirmPasswordLabel": {
+    "description": "Kayıt formundaki şifre tekrarı alanının etiketi."
+  },
+
+  "displayNameLabel": "Ad soyad",
+  "@displayNameLabel": {
+    "description": "Kayıt formundaki görünen ad alanının etiketi."
+  },
+
+  "loginTitle": "Giriş yap",
+  "@loginTitle": {
+    "description": "Giriş ekranının başlığı ve giriş butonunun yazısı."
+  },
+
+  "loginSubtitle": "İlaçlarını takip etmeye devam etmek için hesabına giriş yap.",
+  "@loginSubtitle": {
+    "description": "Giriş ekranında başlığın altındaki kısa açıklama."
+  },
+
+  "goToRegister": "Hesabın yok mu? Kayıt ol",
+  "@goToRegister": {
+    "description": "Giriş ekranından kayıt ekranına geçiren bağlantının yazısı."
+  },
+
+  "registerTitle": "Hesap oluştur",
+  "@registerTitle": {
+    "description": "Kayıt ekranının başlığı."
+  },
+
+  "registerSubtitle": "SmartDose'u kullanmaya başlamak için hesabını oluştur.",
+  "@registerSubtitle": {
+    "description": "Kayıt ekranında başlığın altındaki kısa açıklama."
+  },
+
+  "registerButton": "Kayıt ol",
+  "@registerButton": {
+    "description": "Kayıt formunu gönderen butonun yazısı."
+  },
+
+  "goToLogin": "Zaten hesabın var mı? Giriş yap",
+  "@goToLogin": {
+    "description": "Kayıt ekranından giriş ekranına geçiren bağlantının yazısı."
+  },
+
+  "roleSelectionTitle": "Rolünü seç",
+  "@roleSelectionTitle": {
+    "description": "Rol seçim ekranının başlığı."
+  },
+
+  "roleSelectionSubtitle": "SmartDose'u nasıl kullanacağını seç. Bu seçim hesabında saklanır ve şimdilik sonradan değiştirilemez.",
+  "@roleSelectionSubtitle": {
+    "description": "Rol seçim ekranında başlığın altındaki açıklama."
+  },
+
+  "rolePatient": "Hasta",
+  "@rolePatient": {
+    "description": "Kendi ilaçlarını takip eden kullanıcı rolünün adı."
+  },
+
+  "rolePatientDescription": "İlaçlarımı takip etmek ve dozlarımı hatırlamak istiyorum.",
+  "@rolePatientDescription": {
+    "description": "Hasta rolü kartındaki açıklama."
+  },
+
+  "roleCaregiver": "Bakıcı",
+  "@roleCaregiver": {
+    "description": "Bir hastanın dozlarını izleyen kullanıcı rolünün adı."
+  },
+
+  "roleCaregiverDescription": "Yakınımın ilaç kullanımını izlemek istiyorum.",
+  "@roleCaregiverDescription": {
+    "description": "Bakıcı rolü kartındaki açıklama."
+  },
+
+  "profileUnavailableTitle": "Profilin yüklenemedi",
+  "@profileUnavailableTitle": {
+    "description": "Oturum açık ama profil okunamadığında gösterilen ekranın başlığı."
+  },
+
+  "profileUnavailableMessage": "Bağlantını kontrol edip tekrar dene.",
+  "@profileUnavailableMessage": {
+    "description": "Profil yüklenemediğinde gösterilen açıklama."
+  },
+
+  "homeGreeting": "Merhaba, {name}",
+  "@homeGreeting": {
+    "description": "Ana ekran yer tutucusundaki karşılama metni.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Ayşe"
+      }
+    }
+  },
+
+  "homePatientPlaceholder": "Bugünkü dozların burada görünecek.",
+  "@homePatientPlaceholder": {
+    "description": "Hasta ana ekranı geçici olarak boşken gösterilen açıklama."
+  },
+
+  "homeCaregiverPlaceholder": "Hastalarının dozları burada görünecek.",
+  "@homeCaregiverPlaceholder": {
+    "description": "Bakıcı ana ekranı geçici olarak boşken gösterilen açıklama."
+  },
+
+  "validationRequired": "Bu alan boş bırakılamaz.",
+  "@validationRequired": {
+    "description": "Zorunlu bir form alanı boş bırakıldığında gösterilen hata."
+  },
+
+  "validationInvalidEmail": "Geçerli bir e-posta adresi gir.",
+  "@validationInvalidEmail": {
+    "description": "E-posta biçimi geçersiz olduğunda gösterilen hata."
+  },
+
+  "validationPasswordTooShort": "Şifre en az {min} karakter olmalı.",
+  "@validationPasswordTooShort": {
+    "description": "Şifre çok kısa olduğunda gösterilen hata.",
+    "placeholders": {
+      "min": {
+        "type": "int",
+        "example": "6"
+      }
+    }
+  },
+
+  "validationPasswordMismatch": "Şifreler uyuşmuyor.",
+  "@validationPasswordMismatch": {
+    "description": "Şifre tekrarı şifreyle aynı olmadığında gösterilen hata."
+  },
+
+  "authErrorInvalidEmail": "E-posta adresi geçersiz.",
+  "@authErrorInvalidEmail": {
+    "description": "Sunucu e-posta adresini geçersiz bulduğunda gösterilen hata."
+  },
+
+  "authErrorWrongCredentials": "E-posta veya şifre hatalı.",
+  "@authErrorWrongCredentials": {
+    "description": "Giriş bilgileri yanlış olduğunda gösterilen hata. Hangisinin yanlış olduğu bilerek belirtilmez."
+  },
+
+  "authErrorEmailInUse": "Bu e-posta ile zaten bir hesap var.",
+  "@authErrorEmailInUse": {
+    "description": "Kayıtta e-posta başka bir hesapta kullanıldığında gösterilen hata."
+  },
+
+  "authErrorWeakPassword": "Şifre çok zayıf. Daha uzun ve karmaşık bir şifre dene.",
+  "@authErrorWeakPassword": {
+    "description": "Sunucu şifreyi zayıf bulduğunda gösterilen hata."
+  },
+
+  "authErrorUserDisabled": "Bu hesap devre dışı bırakılmış.",
+  "@authErrorUserDisabled": {
+    "description": "Devre dışı bir hesapla giriş denendiğinde gösterilen hata."
+  },
+
+  "authErrorTooManyRequests": "Çok fazla deneme yapıldı. Biraz bekleyip tekrar dene.",
+  "@authErrorTooManyRequests": {
+    "description": "Sunucu çok fazla istek nedeniyle işlemi geçici olarak engellediğinde gösterilen hata."
+  },
+
+  "authErrorNetwork": "Bağlantı kurulamadı. İnternetini kontrol et.",
+  "@authErrorNetwork": {
+    "description": "Ağ bağlantısı olmadığında gösterilen hata."
+  },
+
+  "authErrorUnknown": "Bir şeyler ters gitti. Lütfen tekrar dene.",
+  "@authErrorUnknown": {
+    "description": "Tanınmayan ya da beklenmeyen bir hata olduğunda gösterilen genel hata."
   }
 }

@@ -141,6 +141,228 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Atla'**
   String get actionSkip;
+
+  /// Yükleme göstergesinin ekran okuyucu etiketi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yükleniyor'**
+  String get loading;
+
+  /// Oturumu kapatan butonun yazısı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çıkış yap'**
+  String get signOut;
+
+  /// Başarısız bir işlemi yeniden deneyen butonun yazısı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tekrar dene'**
+  String get retry;
+
+  /// E-posta alanının etiketi (giriş ve kayıt formları).
+  ///
+  /// In tr, this message translates to:
+  /// **'E-posta'**
+  String get emailLabel;
+
+  /// Şifre alanının etiketi (giriş ve kayıt formları).
+  ///
+  /// In tr, this message translates to:
+  /// **'Şifre'**
+  String get passwordLabel;
+
+  /// Kayıt formundaki şifre tekrarı alanının etiketi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şifre tekrarı'**
+  String get confirmPasswordLabel;
+
+  /// Kayıt formundaki görünen ad alanının etiketi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ad soyad'**
+  String get displayNameLabel;
+
+  /// Giriş ekranının başlığı ve giriş butonunun yazısı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Giriş yap'**
+  String get loginTitle;
+
+  /// Giriş ekranında başlığın altındaki kısa açıklama.
+  ///
+  /// In tr, this message translates to:
+  /// **'İlaçlarını takip etmeye devam etmek için hesabına giriş yap.'**
+  String get loginSubtitle;
+
+  /// Giriş ekranından kayıt ekranına geçiren bağlantının yazısı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hesabın yok mu? Kayıt ol'**
+  String get goToRegister;
+
+  /// Kayıt ekranının başlığı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hesap oluştur'**
+  String get registerTitle;
+
+  /// Kayıt ekranında başlığın altındaki kısa açıklama.
+  ///
+  /// In tr, this message translates to:
+  /// **'SmartDose\'u kullanmaya başlamak için hesabını oluştur.'**
+  String get registerSubtitle;
+
+  /// Kayıt formunu gönderen butonun yazısı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kayıt ol'**
+  String get registerButton;
+
+  /// Kayıt ekranından giriş ekranına geçiren bağlantının yazısı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Zaten hesabın var mı? Giriş yap'**
+  String get goToLogin;
+
+  /// Rol seçim ekranının başlığı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rolünü seç'**
+  String get roleSelectionTitle;
+
+  /// Rol seçim ekranında başlığın altındaki açıklama.
+  ///
+  /// In tr, this message translates to:
+  /// **'SmartDose\'u nasıl kullanacağını seç. Bu seçim hesabında saklanır ve şimdilik sonradan değiştirilemez.'**
+  String get roleSelectionSubtitle;
+
+  /// Kendi ilaçlarını takip eden kullanıcı rolünün adı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hasta'**
+  String get rolePatient;
+
+  /// Hasta rolü kartındaki açıklama.
+  ///
+  /// In tr, this message translates to:
+  /// **'İlaçlarımı takip etmek ve dozlarımı hatırlamak istiyorum.'**
+  String get rolePatientDescription;
+
+  /// Bir hastanın dozlarını izleyen kullanıcı rolünün adı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bakıcı'**
+  String get roleCaregiver;
+
+  /// Bakıcı rolü kartındaki açıklama.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yakınımın ilaç kullanımını izlemek istiyorum.'**
+  String get roleCaregiverDescription;
+
+  /// Oturum açık ama profil okunamadığında gösterilen ekranın başlığı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Profilin yüklenemedi'**
+  String get profileUnavailableTitle;
+
+  /// Profil yüklenemediğinde gösterilen açıklama.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bağlantını kontrol edip tekrar dene.'**
+  String get profileUnavailableMessage;
+
+  /// Ana ekran yer tutucusundaki karşılama metni.
+  ///
+  /// In tr, this message translates to:
+  /// **'Merhaba, {name}'**
+  String homeGreeting(String name);
+
+  /// Hasta ana ekranı geçici olarak boşken gösterilen açıklama.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugünkü dozların burada görünecek.'**
+  String get homePatientPlaceholder;
+
+  /// Bakıcı ana ekranı geçici olarak boşken gösterilen açıklama.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hastalarının dozları burada görünecek.'**
+  String get homeCaregiverPlaceholder;
+
+  /// Zorunlu bir form alanı boş bırakıldığında gösterilen hata.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu alan boş bırakılamaz.'**
+  String get validationRequired;
+
+  /// E-posta biçimi geçersiz olduğunda gösterilen hata.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geçerli bir e-posta adresi gir.'**
+  String get validationInvalidEmail;
+
+  /// Şifre çok kısa olduğunda gösterilen hata.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şifre en az {min} karakter olmalı.'**
+  String validationPasswordTooShort(int min);
+
+  /// Şifre tekrarı şifreyle aynı olmadığında gösterilen hata.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şifreler uyuşmuyor.'**
+  String get validationPasswordMismatch;
+
+  /// Sunucu e-posta adresini geçersiz bulduğunda gösterilen hata.
+  ///
+  /// In tr, this message translates to:
+  /// **'E-posta adresi geçersiz.'**
+  String get authErrorInvalidEmail;
+
+  /// Giriş bilgileri yanlış olduğunda gösterilen hata. Hangisinin yanlış olduğu bilerek belirtilmez.
+  ///
+  /// In tr, this message translates to:
+  /// **'E-posta veya şifre hatalı.'**
+  String get authErrorWrongCredentials;
+
+  /// Kayıtta e-posta başka bir hesapta kullanıldığında gösterilen hata.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu e-posta ile zaten bir hesap var.'**
+  String get authErrorEmailInUse;
+
+  /// Sunucu şifreyi zayıf bulduğunda gösterilen hata.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şifre çok zayıf. Daha uzun ve karmaşık bir şifre dene.'**
+  String get authErrorWeakPassword;
+
+  /// Devre dışı bir hesapla giriş denendiğinde gösterilen hata.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu hesap devre dışı bırakılmış.'**
+  String get authErrorUserDisabled;
+
+  /// Sunucu çok fazla istek nedeniyle işlemi geçici olarak engellediğinde gösterilen hata.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çok fazla deneme yapıldı. Biraz bekleyip tekrar dene.'**
+  String get authErrorTooManyRequests;
+
+  /// Ağ bağlantısı olmadığında gösterilen hata.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bağlantı kurulamadı. İnternetini kontrol et.'**
+  String get authErrorNetwork;
+
+  /// Tanınmayan ya da beklenmeyen bir hata olduğunda gösterilen genel hata.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir şeyler ters gitti. Lütfen tekrar dene.'**
+  String get authErrorUnknown;
 }
 
 class _AppLocalizationsDelegate
