@@ -55,6 +55,12 @@ class AppLocalizationsTr extends AppLocalizations {
   String get displayNameLabel => 'Ad soyad';
 
   @override
+  String get showPassword => 'Şifreyi göster';
+
+  @override
+  String get hidePassword => 'Şifreyi gizle';
+
+  @override
   String get loginTitle => 'Giriş yap';
 
   @override

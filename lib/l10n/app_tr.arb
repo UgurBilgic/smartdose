@@ -76,6 +76,16 @@
     "description": "Kayıt formundaki görünen ad alanının etiketi."
   },
 
+  "showPassword": "Şifreyi göster",
+  "@showPassword": {
+    "description": "Şifre alanındaki düğmenin ipucu ve ekran okuyucu etiketi. Şifre gizliyken görünür."
+  },
+
+  "hidePassword": "Şifreyi gizle",
+  "@hidePassword": {
+    "description": "Şifre alanındaki düğmenin ipucu ve ekran okuyucu etiketi. Şifre görünürken gösterilir."
+  },
+
   "loginTitle": "Giriş yap",
   "@loginTitle": {
     "description": "Giriş ekranının başlığı ve giriş butonunun yazısı."

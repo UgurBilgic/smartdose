@@ -184,6 +184,18 @@ abstract class AppLocalizations {
   /// **'Ad soyad'**
   String get displayNameLabel;
 
+  /// Şifre alanındaki düğmenin ipucu ve ekran okuyucu etiketi. Şifre gizliyken görünür.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şifreyi göster'**
+  String get showPassword;
+
+  /// Şifre alanındaki düğmenin ipucu ve ekran okuyucu etiketi. Şifre görünürken gösterilir.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şifreyi gizle'**
+  String get hidePassword;
+
   /// Giriş ekranının başlığı ve giriş butonunun yazısı.
   ///
   /// In tr, this message translates to:
