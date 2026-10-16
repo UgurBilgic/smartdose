@@ -3,42 +3,64 @@
 // Uygulamanın kök widget'ı.
 //
 // MaterialApp burada yapılandırılır: tema (açık/koyu), tema modu,
-// yerelleştirme (Türkçe) ve ilk ekran. Rota tanımları (Faz 3) ve Provider
-// kayıtları (ViewModel'ler geldikçe) de ileride bu dosyaya eklenecek.
+// yerelleştirme (Türkçe) ve ilk ekran (AuthGate). AuthViewModel burada
+// Provider ile sağlanır; repository'ler dışarıdan verilir, böylece gerçek
+// uygulama Firebase'li uygulamaları, testler ise fake'leri takabilir.
 
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import 'core/theme/app_theme.dart';
 import 'l10n/app_localizations.dart';
-import 'views/common/theme_preview_screen.dart';
+import 'repositories/auth_repository.dart';
+import 'repositories/user_repository.dart';
+import 'viewmodels/auth_viewmodel.dart';
+import 'views/auth/auth_gate.dart';
 
 /// SmartDose uygulamasının kök widget'ı.
 class SmartDoseApp extends StatelessWidget {
-  const SmartDoseApp({super.key});
+  const SmartDoseApp({
+    super.key,
+    required this.authRepository,
+    required this.userRepository,
+  });
+
+  /// Kayıt, giriş ve çıkış işlemleri için kullanılacak repository.
+  final AuthRepository authRepository;
+
+  /// Kullanıcı profili işlemleri için kullanılacak repository.
+  final UserRepository userRepository;
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      // Başlık, yerelleştirme dosyasından okunur (görev yöneticisinde görünür).
-      onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
+    return ChangeNotifierProvider<AuthViewModel>(
+      // Oturum olaylarını uygulama açılır açılmaz dinlemeye başlasın.
+      lazy: false,
+      create: (_) => AuthViewModel(
+        authRepository: authRepository,
+        userRepository: userRepository,
+      ),
+      child: MaterialApp(
+        // Başlık, yerelleştirme dosyasından okunur (görev yöneticisinde görünür).
+        onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
 
-      // Sağ üst köşedeki "DEBUG" bandını kapatır.
-      debugShowCheckedModeBanner: false,
+        // Sağ üst köşedeki "DEBUG" bandını kapatır.
+        debugShowCheckedModeBanner: false,
 
-      // Açık ve koyu tema; hangisinin kullanılacağını telefonun
-      // sistem ayarı belirler.
-      theme: AppTheme.light,
-      darkTheme: AppTheme.dark,
-      themeMode: ThemeMode.system,
+        // Açık ve koyu tema; hangisinin kullanılacağını telefonun
+        // sistem ayarı belirler.
+        theme: AppTheme.light,
+        darkTheme: AppTheme.dark,
+        themeMode: ThemeMode.system,
 
-      // Yerelleştirme: metinler, tarih biçimleri ve sistem bileşenleri
-      // (saat seçici vb.) .arb dosyalarındaki dillere göre çalışır.
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
-      supportedLocales: AppLocalizations.supportedLocales,
+        // Yerelleştirme: metinler, tarih biçimleri ve sistem bileşenleri
+        // (saat seçici vb.) .arb dosyalarındaki dillere göre çalışır.
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
 
-      // Geçici: temayı doğrulamak için önizleme ekranı. Gerçek ilk ekran
-      // (açılış / giriş) geldiğinde değiştirilecek.
-      home: const ThemePreviewScreen(),
+        // Kök ekranı oturum durumuna göre AuthGate seçer.
+        home: const AuthGate(),
+      ),
     );
   }
 }
