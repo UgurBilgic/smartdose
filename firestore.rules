@@ -1,0 +1,62 @@
+// firestore.rules
+//
+// SmartDose Firestore güvenlik kuralları.
+//
+//  - users/{uid}: yalnızca sahibi okur. Profil rolsüz oluşturulur; sonra
+//    yalnızca "role" alanı, rol henüz atanmamışken, bir kez yazılabilir.
+//    Profil silinemez.
+//  - users/{uid}/medications, schedules, doseLogs: yalnızca sahibi.
+//  - Tanımlanmayan her yol varsayılan olarak reddedilir.
+//
+// 2. turda fcmToken güncellemesi ve links/{linkId} kuralları eklenecek.
+
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // İstek, belge sahibi kullanıcıdan mı geliyor.
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    // Seçilebilir roller.
+    function isValidRole(role) {
+      return role in ['patient', 'caregiver'];
+    }
+
+    match /users/{uid} {
+      allow read: if isOwner(uid);
+
+      // Kayıtta rolsüz profil: yalnızca beklenen üç alan, doğru türlerle.
+      allow create: if isOwner(uid)
+        && request.resource.data.keys().hasOnly(['displayName', 'email', 'createdAt'])
+        && request.resource.data.keys().hasAll(['displayName', 'email', 'createdAt'])
+        && request.resource.data.displayName is string
+        && request.resource.data.displayName.size() > 0
+        && request.resource.data.displayName.size() <= 100
+        && request.resource.data.email is string
+        && request.resource.data.createdAt is timestamp;
+
+      // Rol yalnızca bir kez atanabilir; başka alan değiştirilemez.
+      allow update: if isOwner(uid)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['role'])
+        && !('role' in resource.data)
+        && isValidRole(request.resource.data.role);
+
+      allow delete: if false;
+
+      match /medications/{medicationId} {
+        allow read, write: if isOwner(uid);
+      }
+
+      match /schedules/{scheduleId} {
+        allow read, write: if isOwner(uid);
+      }
+
+      match /doseLogs/{doseLogId} {
+        allow read, write: if isOwner(uid);
+      }
+    }
+  }
+}

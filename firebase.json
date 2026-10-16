@@ -1,1 +1,25 @@
-{"flutter":{"platforms":{"android":{"default":{"projectId":"smartdose-f2383","appId":"1:18513887215:android:44947d07c497af945ac01a","fileOutput":"android/app/google-services.json"}},"dart":{"lib/firebase_options.dart":{"projectId":"smartdose-f2383","configurations":{"android":"1:18513887215:android:44947d07c497af945ac01a","ios":"1:18513887215:ios:fe0f4e1e1e97056d5ac01a"}}}}}}
+{
+  "firestore": {
+    "rules": "firestore.rules"
+  },
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "smartdose-f2383",
+          "appId": "1:18513887215:android:44947d07c497af945ac01a",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "smartdose-f2383",
+          "configurations": {
+            "android": "1:18513887215:android:44947d07c497af945ac01a",
+            "ios": "1:18513887215:ios:fe0f4e1e1e97056d5ac01a"
+          }
+        }
+      }
+    }
+  }
+}
