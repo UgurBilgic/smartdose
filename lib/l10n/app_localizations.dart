@@ -160,6 +160,12 @@ abstract class AppLocalizations {
   /// **'Tekrar dene'**
   String get retry;
 
+  /// Bir iletişim kutusunu işlem yapmadan kapatan butonun yazısı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Vazgeç'**
+  String get cancel;
+
   /// E-posta alanının etiketi (giriş ve kayıt formları).
   ///
   /// In tr, this message translates to:
@@ -387,6 +393,84 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'İlaç kaydedilemedi. Tekrar dene.'**
   String get medicationSaveFailed;
+
+  /// İlaç listesi ekranının başlığı ve alt gezinme sekmesinin adı.
+  ///
+  /// In tr, this message translates to:
+  /// **'İlaçlarım'**
+  String get medicationsTitle;
+
+  /// İlaç listesi boşken gösterilen başlık.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz ilaç eklemedin.'**
+  String get medicationsEmpty;
+
+  /// İlaç listesi boşken gösterilen yönlendirme.
+  ///
+  /// In tr, this message translates to:
+  /// **'Karekodla ya da elle ekleyerek başla.'**
+  String get medicationsEmptyHint;
+
+  /// İlaç listesi okunamadığında gösterilen açıklama.
+  ///
+  /// In tr, this message translates to:
+  /// **'İlaçların yüklenemedi. Bağlantını kontrol edip tekrar dene.'**
+  String get medicationsLoadFailed;
+
+  /// İlacı karekod tarayarak eklemeyi başlatan butonun yazısı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Karekodla ekle'**
+  String get addByScan;
+
+  /// İlacı elle eklemeyi başlatan düğmenin ipucu ve ekran okuyucu etiketi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Elle ekle'**
+  String get addManually;
+
+  /// İlaç kartındaki son kullanma tarihi satırı.
+  ///
+  /// In tr, this message translates to:
+  /// **'SKT: {date}'**
+  String expiryLabel(String date);
+
+  /// Son kullanma tarihi geçmiş ilaçlarda gösterilen durum etiketi.
+  ///
+  /// In tr, this message translates to:
+  /// **'SKT geçti'**
+  String get expiryExpired;
+
+  /// Son kullanma tarihine 30 gün ya da daha az kalan ilaçlarda gösterilen durum etiketi.
+  ///
+  /// In tr, this message translates to:
+  /// **'SKT yaklaşıyor'**
+  String get expiryExpiringSoon;
+
+  /// İlacı silen düğmenin ipucu ve onay butonunun yazısı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sil'**
+  String get deleteMedication;
+
+  /// İlaç silme onay penceresinin başlığı.
+  ///
+  /// In tr, this message translates to:
+  /// **'İlacı sil?'**
+  String get deleteMedicationTitle;
+
+  /// İlaç silme onay penceresinin açıklaması.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} listeden silinecek.'**
+  String deleteMedicationMessage(String name);
+
+  /// İlaç silme başarısız olduğunda gösterilen hata.
+  ///
+  /// In tr, this message translates to:
+  /// **'İlaç silinemedi. Tekrar dene.'**
+  String get medicationDeleteFailed;
 
   /// Zorunlu bir form alanı boş bırakıldığında gösterilen hata.
   ///

@@ -43,6 +43,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get retry => 'Tekrar dene';
 
   @override
+  String get cancel => 'Vazgeç';
+
+  @override
   String get emailLabel => 'E-posta';
 
   @override
@@ -165,6 +168,50 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get medicationSaveFailed => 'İlaç kaydedilemedi. Tekrar dene.';
+
+  @override
+  String get medicationsTitle => 'İlaçlarım';
+
+  @override
+  String get medicationsEmpty => 'Henüz ilaç eklemedin.';
+
+  @override
+  String get medicationsEmptyHint => 'Karekodla ya da elle ekleyerek başla.';
+
+  @override
+  String get medicationsLoadFailed =>
+      'İlaçların yüklenemedi. Bağlantını kontrol edip tekrar dene.';
+
+  @override
+  String get addByScan => 'Karekodla ekle';
+
+  @override
+  String get addManually => 'Elle ekle';
+
+  @override
+  String expiryLabel(String date) {
+    return 'SKT: $date';
+  }
+
+  @override
+  String get expiryExpired => 'SKT geçti';
+
+  @override
+  String get expiryExpiringSoon => 'SKT yaklaşıyor';
+
+  @override
+  String get deleteMedication => 'Sil';
+
+  @override
+  String get deleteMedicationTitle => 'İlacı sil?';
+
+  @override
+  String deleteMedicationMessage(String name) {
+    return '$name listeden silinecek.';
+  }
+
+  @override
+  String get medicationDeleteFailed => 'İlaç silinemedi. Tekrar dene.';
 
   @override
   String get validationRequired => 'Bu alan boş bırakılamaz.';

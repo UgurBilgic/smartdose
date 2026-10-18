@@ -56,6 +56,11 @@
     "description": "Başarısız bir işlemi yeniden deneyen butonun yazısı."
   },
 
+  "cancel": "Vazgeç",
+  "@cancel": {
+    "description": "Bir iletişim kutusunu işlem yapmadan kapatan butonun yazısı."
+  },
+
   "emailLabel": "E-posta",
   "@emailLabel": {
     "description": "E-posta alanının etiketi (giriş ve kayıt formları)."
@@ -250,6 +255,83 @@
   "medicationSaveFailed": "İlaç kaydedilemedi. Tekrar dene.",
   "@medicationSaveFailed": {
     "description": "İlaç kaydı başarısız olduğunda gösterilen hata."
+  },
+
+  "medicationsTitle": "İlaçlarım",
+  "@medicationsTitle": {
+    "description": "İlaç listesi ekranının başlığı ve alt gezinme sekmesinin adı."
+  },
+
+  "medicationsEmpty": "Henüz ilaç eklemedin.",
+  "@medicationsEmpty": {
+    "description": "İlaç listesi boşken gösterilen başlık."
+  },
+
+  "medicationsEmptyHint": "Karekodla ya da elle ekleyerek başla.",
+  "@medicationsEmptyHint": {
+    "description": "İlaç listesi boşken gösterilen yönlendirme."
+  },
+
+  "medicationsLoadFailed": "İlaçların yüklenemedi. Bağlantını kontrol edip tekrar dene.",
+  "@medicationsLoadFailed": {
+    "description": "İlaç listesi okunamadığında gösterilen açıklama."
+  },
+
+  "addByScan": "Karekodla ekle",
+  "@addByScan": {
+    "description": "İlacı karekod tarayarak eklemeyi başlatan butonun yazısı."
+  },
+
+  "addManually": "Elle ekle",
+  "@addManually": {
+    "description": "İlacı elle eklemeyi başlatan düğmenin ipucu ve ekran okuyucu etiketi."
+  },
+
+  "expiryLabel": "SKT: {date}",
+  "@expiryLabel": {
+    "description": "İlaç kartındaki son kullanma tarihi satırı.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "31.03.2027"
+      }
+    }
+  },
+
+  "expiryExpired": "SKT geçti",
+  "@expiryExpired": {
+    "description": "Son kullanma tarihi geçmiş ilaçlarda gösterilen durum etiketi."
+  },
+
+  "expiryExpiringSoon": "SKT yaklaşıyor",
+  "@expiryExpiringSoon": {
+    "description": "Son kullanma tarihine 30 gün ya da daha az kalan ilaçlarda gösterilen durum etiketi."
+  },
+
+  "deleteMedication": "Sil",
+  "@deleteMedication": {
+    "description": "İlacı silen düğmenin ipucu ve onay butonunun yazısı."
+  },
+
+  "deleteMedicationTitle": "İlacı sil?",
+  "@deleteMedicationTitle": {
+    "description": "İlaç silme onay penceresinin başlığı."
+  },
+
+  "deleteMedicationMessage": "{name} listeden silinecek.",
+  "@deleteMedicationMessage": {
+    "description": "İlaç silme onay penceresinin açıklaması.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Parol"
+      }
+    }
+  },
+
+  "medicationDeleteFailed": "İlaç silinemedi. Tekrar dene.",
+  "@medicationDeleteFailed": {
+    "description": "İlaç silme başarısız olduğunda gösterilen hata."
   },
 
   "validationRequired": "Bu alan boş bırakılamaz.",
