@@ -124,6 +124,19 @@ class AppLocalizationsTr extends AppLocalizations {
       'Hastalarının dozları burada görünecek.';
 
   @override
+  String get scanTitle => 'Karekodu tara';
+
+  @override
+  String get scanInstruction => 'Karekodu çerçevenin içine getir.';
+
+  @override
+  String get scanInvalid => 'Bu bir ilaç karekodu değil. Başka bir kod dene.';
+
+  @override
+  String get scanCameraUnavailable =>
+      'Kamera açılamadı. Kamera iznini kontrol edip tekrar dene.';
+
+  @override
   String get validationRequired => 'Bu alan boş bırakılamaz.';
 
   @override

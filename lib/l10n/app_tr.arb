@@ -182,6 +182,26 @@
     "description": "Bakıcı ana ekranı geçici olarak boşken gösterilen açıklama."
   },
 
+  "scanTitle": "Karekodu tara",
+  "@scanTitle": {
+    "description": "Karekod tarama ekranının başlığı."
+  },
+
+  "scanInstruction": "Karekodu çerçevenin içine getir.",
+  "@scanInstruction": {
+    "description": "Tarama ekranında kamera görüntüsünün üstündeki yönlendirme metni."
+  },
+
+  "scanInvalid": "Bu bir ilaç karekodu değil. Başka bir kod dene.",
+  "@scanInvalid": {
+    "description": "Okunan kod ITS karekodu olarak çözülemediğinde gösterilen uyarı."
+  },
+
+  "scanCameraUnavailable": "Kamera açılamadı. Kamera iznini kontrol edip tekrar dene.",
+  "@scanCameraUnavailable": {
+    "description": "Kamera izni verilmediğinde ya da kamera kullanılamadığında gösterilen açıklama."
+  },
+
   "validationRequired": "Bu alan boş bırakılamaz.",
   "@validationRequired": {
     "description": "Zorunlu bir form alanı boş bırakıldığında gösterilen hata."

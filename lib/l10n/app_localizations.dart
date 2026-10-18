@@ -304,6 +304,30 @@ abstract class AppLocalizations {
   /// **'Hastalarının dozları burada görünecek.'**
   String get homeCaregiverPlaceholder;
 
+  /// Karekod tarama ekranının başlığı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Karekodu tara'**
+  String get scanTitle;
+
+  /// Tarama ekranında kamera görüntüsünün üstündeki yönlendirme metni.
+  ///
+  /// In tr, this message translates to:
+  /// **'Karekodu çerçevenin içine getir.'**
+  String get scanInstruction;
+
+  /// Okunan kod ITS karekodu olarak çözülemediğinde gösterilen uyarı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu bir ilaç karekodu değil. Başka bir kod dene.'**
+  String get scanInvalid;
+
+  /// Kamera izni verilmediğinde ya da kamera kullanılamadığında gösterilen açıklama.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kamera açılamadı. Kamera iznini kontrol edip tekrar dene.'**
+  String get scanCameraUnavailable;
+
   /// Zorunlu bir form alanı boş bırakıldığında gösterilen hata.
   ///
   /// In tr, this message translates to:
