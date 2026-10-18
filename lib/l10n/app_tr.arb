@@ -334,6 +334,16 @@
     "description": "İlaç silme başarısız olduğunda gösterilen hata."
   },
 
+  "statistics": "İstatistik",
+  "@statistics": {
+    "description": "İstatistik ekranının başlığı ve alt gezinme sekmesinin adı."
+  },
+
+  "statisticsPlaceholder": "Haftalık uyum istatistiğin burada görünecek.",
+  "@statisticsPlaceholder": {
+    "description": "İstatistik ekranı geçici olarak boşken gösterilen açıklama."
+  },
+
   "validationRequired": "Bu alan boş bırakılamaz.",
   "@validationRequired": {
     "description": "Zorunlu bir form alanı boş bırakıldığında gösterilen hata."

@@ -472,6 +472,18 @@ abstract class AppLocalizations {
   /// **'İlaç silinemedi. Tekrar dene.'**
   String get medicationDeleteFailed;
 
+  /// İstatistik ekranının başlığı ve alt gezinme sekmesinin adı.
+  ///
+  /// In tr, this message translates to:
+  /// **'İstatistik'**
+  String get statistics;
+
+  /// İstatistik ekranı geçici olarak boşken gösterilen açıklama.
+  ///
+  /// In tr, this message translates to:
+  /// **'Haftalık uyum istatistiğin burada görünecek.'**
+  String get statisticsPlaceholder;
+
   /// Zorunlu bir form alanı boş bırakıldığında gösterilen hata.
   ///
   /// In tr, this message translates to:

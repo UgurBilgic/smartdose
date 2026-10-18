@@ -214,6 +214,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get medicationDeleteFailed => 'İlaç silinemedi. Tekrar dene.';
 
   @override
+  String get statistics => 'İstatistik';
+
+  @override
+  String get statisticsPlaceholder =>
+      'Haftalık uyum istatistiğin burada görünecek.';
+
+  @override
   String get validationRequired => 'Bu alan boş bırakılamaz.';
 
   @override
