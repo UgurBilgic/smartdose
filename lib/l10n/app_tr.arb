@@ -202,6 +202,56 @@
     "description": "Kamera izni verilmediğinde ya da kamera kullanılamadığında gösterilen açıklama."
   },
 
+  "medicationFormTitle": "İlaç bilgileri",
+  "@medicationFormTitle": {
+    "description": "İlaç ekleme/onay ekranının başlığı."
+  },
+
+  "medicationNameLabel": "İlaç adı",
+  "@medicationNameLabel": {
+    "description": "İlaç adı alanının etiketi."
+  },
+
+  "activeIngredientLabel": "Etken madde (isteğe bağlı)",
+  "@activeIngredientLabel": {
+    "description": "Etken madde alanının etiketi."
+  },
+
+  "expiryDateLabel": "Son kullanma tarihi",
+  "@expiryDateLabel": {
+    "description": "Son kullanma tarihi alanının etiketi."
+  },
+
+  "scannedInfoTitle": "Karekoddan okunanlar",
+  "@scannedInfoTitle": {
+    "description": "Karekoddan okunan bilgilerin gösterildiği kartın başlığı."
+  },
+
+  "gtinLabel": "GTIN",
+  "@gtinLabel": {
+    "description": "Ürün barkod numarasının (GTIN) etiketi."
+  },
+
+  "serialNumberLabel": "Seri no",
+  "@serialNumberLabel": {
+    "description": "Kutu seri numarasının etiketi."
+  },
+
+  "batchNumberLabel": "Parti no",
+  "@batchNumberLabel": {
+    "description": "Kutu parti numarasının etiketi."
+  },
+
+  "saveMedication": "Kaydet",
+  "@saveMedication": {
+    "description": "İlaç formunu kaydeden butonun yazısı."
+  },
+
+  "medicationSaveFailed": "İlaç kaydedilemedi. Tekrar dene.",
+  "@medicationSaveFailed": {
+    "description": "İlaç kaydı başarısız olduğunda gösterilen hata."
+  },
+
   "validationRequired": "Bu alan boş bırakılamaz.",
   "@validationRequired": {
     "description": "Zorunlu bir form alanı boş bırakıldığında gösterilen hata."

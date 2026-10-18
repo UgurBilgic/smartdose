@@ -137,6 +137,36 @@ class AppLocalizationsTr extends AppLocalizations {
       'Kamera açılamadı. Kamera iznini kontrol edip tekrar dene.';
 
   @override
+  String get medicationFormTitle => 'İlaç bilgileri';
+
+  @override
+  String get medicationNameLabel => 'İlaç adı';
+
+  @override
+  String get activeIngredientLabel => 'Etken madde (isteğe bağlı)';
+
+  @override
+  String get expiryDateLabel => 'Son kullanma tarihi';
+
+  @override
+  String get scannedInfoTitle => 'Karekoddan okunanlar';
+
+  @override
+  String get gtinLabel => 'GTIN';
+
+  @override
+  String get serialNumberLabel => 'Seri no';
+
+  @override
+  String get batchNumberLabel => 'Parti no';
+
+  @override
+  String get saveMedication => 'Kaydet';
+
+  @override
+  String get medicationSaveFailed => 'İlaç kaydedilemedi. Tekrar dene.';
+
+  @override
   String get validationRequired => 'Bu alan boş bırakılamaz.';
 
   @override

@@ -328,6 +328,66 @@ abstract class AppLocalizations {
   /// **'Kamera açılamadı. Kamera iznini kontrol edip tekrar dene.'**
   String get scanCameraUnavailable;
 
+  /// İlaç ekleme/onay ekranının başlığı.
+  ///
+  /// In tr, this message translates to:
+  /// **'İlaç bilgileri'**
+  String get medicationFormTitle;
+
+  /// İlaç adı alanının etiketi.
+  ///
+  /// In tr, this message translates to:
+  /// **'İlaç adı'**
+  String get medicationNameLabel;
+
+  /// Etken madde alanının etiketi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Etken madde (isteğe bağlı)'**
+  String get activeIngredientLabel;
+
+  /// Son kullanma tarihi alanının etiketi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Son kullanma tarihi'**
+  String get expiryDateLabel;
+
+  /// Karekoddan okunan bilgilerin gösterildiği kartın başlığı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Karekoddan okunanlar'**
+  String get scannedInfoTitle;
+
+  /// Ürün barkod numarasının (GTIN) etiketi.
+  ///
+  /// In tr, this message translates to:
+  /// **'GTIN'**
+  String get gtinLabel;
+
+  /// Kutu seri numarasının etiketi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Seri no'**
+  String get serialNumberLabel;
+
+  /// Kutu parti numarasının etiketi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Parti no'**
+  String get batchNumberLabel;
+
+  /// İlaç formunu kaydeden butonun yazısı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaydet'**
+  String get saveMedication;
+
+  /// İlaç kaydı başarısız olduğunda gösterilen hata.
+  ///
+  /// In tr, this message translates to:
+  /// **'İlaç kaydedilemedi. Tekrar dene.'**
+  String get medicationSaveFailed;
+
   /// Zorunlu bir form alanı boş bırakıldığında gösterilen hata.
   ///
   /// In tr, this message translates to:
