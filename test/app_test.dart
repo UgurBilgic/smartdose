@@ -10,12 +10,14 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:smartdose/app.dart';
 import 'package:smartdose/models/auth_user.dart';
 import 'package:smartdose/models/enums/user_role.dart';
+import 'package:smartdose/models/medication.dart';
 import 'package:smartdose/models/user_profile.dart';
 import 'package:smartdose/repositories/auth_repository.dart';
+import 'package:smartdose/repositories/medication_repository.dart';
 import 'package:smartdose/repositories/user_repository.dart';
 import 'package:smartdose/views/auth/login_screen.dart';
 import 'package:smartdose/views/common/splash_screen.dart';
-import 'package:smartdose/views/home/home_placeholder_screen.dart';
+import 'package:smartdose/views/home/patient_shell.dart';
 
 /// Elle yazılmış sahte kimlik doğrulama repository'si.
 class _FakeAuthRepository implements AuthRepository {
@@ -72,6 +74,22 @@ class _FakeUserRepository implements UserRepository {
   Future<void> updateRole(String uid, UserRole role) async {}
 }
 
+/// Elle yazılmış sahte ilaç repository'si: akış hemen boş liste yayar.
+class _FakeMedicationRepository implements MedicationRepository {
+  @override
+  String newId(String uid) => 'med-new';
+
+  @override
+  Stream<List<Medication>> watchAll(String uid) =>
+      Stream<List<Medication>>.value(const []);
+
+  @override
+  Future<void> save(String uid, Medication medication) async {}
+
+  @override
+  Future<void> delete(String uid, String medicationId) async {}
+}
+
 void main() {
   late _FakeAuthRepository authRepository;
   late _FakeUserRepository userRepository;
@@ -90,6 +108,7 @@ void main() {
       SmartDoseApp(
         authRepository: authRepository,
         userRepository: userRepository,
+        medicationRepository: _FakeMedicationRepository(),
       ),
     );
   }
@@ -112,7 +131,8 @@ void main() {
     expect(find.byType(LoginScreen), findsOneWidget);
   });
 
-  testWidgets('kayıtlı oturum ve rol varsa ana ekran açılır', (tester) async {
+  testWidgets('kayıtlı oturum ve hasta rolü varsa hasta kabuğu açılır',
+      (tester) async {
     userRepository.profiles['uid-1'] = UserProfile(
       id: 'uid-1',
       displayName: 'Ayşe',
@@ -125,7 +145,7 @@ void main() {
     authRepository.emit(const AuthUser(uid: 'uid-1', email: 'ayse@ornek.com'));
     await tester.pumpAndSettle();
 
-    expect(find.byType(HomePlaceholderScreen), findsOneWidget);
+    expect(find.byType(PatientShell), findsOneWidget);
     expect(find.text('Merhaba, Ayşe'), findsOneWidget);
   });
 }

@@ -11,6 +11,7 @@ import 'package:flutter/widgets.dart';
 import 'app.dart';
 import 'firebase_options.dart';
 import 'repositories/auth_repository_impl.dart';
+import 'repositories/firestore_medication_repository.dart';
 import 'repositories/firestore_user_repository.dart';
 import 'services/auth_service.dart';
 
@@ -29,6 +30,7 @@ Future<void> main() async {
     SmartDoseApp(
       authRepository: AuthRepositoryImpl(AuthService()),
       userRepository: FirestoreUserRepository(),
+      medicationRepository: FirestoreMedicationRepository(),
     ),
   );
 }

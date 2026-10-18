@@ -1,7 +1,7 @@
 // test/views/auth/auth_gate_test.dart
 //
-// AuthGate widget testleri: her AuthStatus için doğru ekran, giriş <-> kayıt
-// geçişi ve çıkıştan sonra giriş ekranına dönüş.
+// AuthGate widget testleri: her AuthStatus için doğru ekran, rolüne göre ana
+// ekran, giriş <-> kayıt geçişi ve çıkıştan sonra giriş ekranına dönüş.
 //
 // Not: AuthViewModel akışı dinlediği için test gövdesinde (sahte zaman
 // bölgesinde) kurulur; setUp içinde kurulursa akış olayları pump ile işlenmez.
@@ -15,8 +15,10 @@ import 'package:smartdose/core/theme/app_theme.dart';
 import 'package:smartdose/l10n/app_localizations.dart';
 import 'package:smartdose/models/auth_user.dart';
 import 'package:smartdose/models/enums/user_role.dart';
+import 'package:smartdose/models/medication.dart';
 import 'package:smartdose/models/user_profile.dart';
 import 'package:smartdose/repositories/auth_repository.dart';
+import 'package:smartdose/repositories/medication_repository.dart';
 import 'package:smartdose/repositories/user_repository.dart';
 import 'package:smartdose/viewmodels/auth_viewmodel.dart';
 import 'package:smartdose/views/auth/auth_gate.dart';
@@ -26,6 +28,7 @@ import 'package:smartdose/views/auth/register_screen.dart';
 import 'package:smartdose/views/auth/role_selection_screen.dart';
 import 'package:smartdose/views/common/splash_screen.dart';
 import 'package:smartdose/views/home/home_placeholder_screen.dart';
+import 'package:smartdose/views/home/patient_shell.dart';
 
 /// Elle yazılmış sahte kimlik doğrulama repository'si. Oturum olaylarını
 /// testler [emit] ile üretir.
@@ -92,15 +95,33 @@ class _FakeUserRepository implements UserRepository {
   }
 }
 
+/// Elle yazılmış sahte ilaç repository'si: akış hemen boş liste yayar.
+class _FakeMedicationRepository implements MedicationRepository {
+  @override
+  String newId(String uid) => 'med-new';
+
+  @override
+  Stream<List<Medication>> watchAll(String uid) =>
+      Stream<List<Medication>>.value(const []);
+
+  @override
+  Future<void> save(String uid, Medication medication) async {}
+
+  @override
+  Future<void> delete(String uid, String medicationId) async {}
+}
+
 void main() {
   const user = AuthUser(uid: 'uid-1', email: 'ayse@ornek.com');
 
   late _FakeAuthRepository authRepository;
   late _FakeUserRepository userRepository;
+  late _FakeMedicationRepository medicationRepository;
 
   setUp(() {
     authRepository = _FakeAuthRepository();
     userRepository = _FakeUserRepository();
+    medicationRepository = _FakeMedicationRepository();
   });
 
   tearDown(() {
@@ -108,13 +129,13 @@ void main() {
   });
 
   /// Rolü seçilmiş bir profili fake repository'ye koyar.
-  void seedReadyProfile() {
+  void seedReadyProfile({UserRole role = UserRole.patient}) {
     userRepository.profiles['uid-1'] = UserProfile(
       id: 'uid-1',
       displayName: 'Ayşe',
       email: 'ayse@ornek.com',
       createdAt: DateTime(2026, 1, 1, 9),
-      role: UserRole.patient,
+      role: role,
     );
   }
 
@@ -137,8 +158,11 @@ void main() {
         locale: const Locale('tr'),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
-        home: ChangeNotifierProvider<AuthViewModel>.value(
-          value: viewModel,
+        home: MultiProvider(
+          providers: [
+            Provider<MedicationRepository>.value(value: medicationRepository),
+            ChangeNotifierProvider<AuthViewModel>.value(value: viewModel),
+          ],
           child: const AuthGate(),
         ),
       ),
@@ -198,12 +222,24 @@ void main() {
     expect(find.byType(ProfileUnavailableScreen), findsOneWidget);
   });
 
-  testWidgets('rolü seçilmiş profil ana ekranı açar', (tester) async {
+  testWidgets('rolü hasta olan kullanıcı için hasta kabuğu açılır',
+      (tester) async {
     seedReadyProfile();
     await pumpGate(tester);
     await emit(tester, user);
 
+    expect(find.byType(PatientShell), findsOneWidget);
     expect(find.byType(HomePlaceholderScreen), findsOneWidget);
+  });
+
+  testWidgets('rolü bakıcı olan kullanıcı için yer tutucu ana ekran açılır',
+      (tester) async {
+    seedReadyProfile(role: UserRole.caregiver);
+    await pumpGate(tester);
+    await emit(tester, user);
+
+    expect(find.byType(HomePlaceholderScreen), findsOneWidget);
+    expect(find.byType(PatientShell), findsNothing);
   });
 
   testWidgets('çıkıştan sonra kayıt ekranı değil giriş ekranı açılır',
@@ -216,7 +252,7 @@ void main() {
     expect(find.byType(RegisterScreen), findsOneWidget);
 
     await emit(tester, user);
-    expect(find.byType(HomePlaceholderScreen), findsOneWidget);
+    expect(find.byType(PatientShell), findsOneWidget);
 
     await emit(tester, null);
     expect(find.byType(LoginScreen), findsOneWidget);

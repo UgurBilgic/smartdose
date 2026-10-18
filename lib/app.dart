@@ -3,9 +3,10 @@
 // Uygulamanın kök widget'ı.
 //
 // MaterialApp burada yapılandırılır: tema (açık/koyu), tema modu,
-// yerelleştirme (Türkçe) ve ilk ekran (AuthGate). AuthViewModel burada
-// Provider ile sağlanır; repository'ler dışarıdan verilir, böylece gerçek
-// uygulama Firebase'li uygulamaları, testler ise fake'leri takabilir.
+// yerelleştirme (Türkçe) ve ilk ekran (AuthGate). AuthViewModel ve
+// MedicationRepository burada Provider ile sağlanır; repository'ler dışarıdan
+// verilir, böylece gerçek uygulama Firebase'li uygulamaları, testler ise
+// fake'leri takabilir.
 
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -13,6 +14,7 @@ import 'package:provider/provider.dart';
 import 'core/theme/app_theme.dart';
 import 'l10n/app_localizations.dart';
 import 'repositories/auth_repository.dart';
+import 'repositories/medication_repository.dart';
 import 'repositories/user_repository.dart';
 import 'viewmodels/auth_viewmodel.dart';
 import 'views/auth/auth_gate.dart';
@@ -23,6 +25,7 @@ class SmartDoseApp extends StatelessWidget {
     super.key,
     required this.authRepository,
     required this.userRepository,
+    required this.medicationRepository,
   });
 
   /// Kayıt, giriş ve çıkış işlemleri için kullanılacak repository.
@@ -31,15 +34,23 @@ class SmartDoseApp extends StatelessWidget {
   /// Kullanıcı profili işlemleri için kullanılacak repository.
   final UserRepository userRepository;
 
+  /// İlaç kayıtları için kullanılacak repository.
+  final MedicationRepository medicationRepository;
+
   @override
   Widget build(BuildContext context) {
-    return ChangeNotifierProvider<AuthViewModel>(
-      // Oturum olaylarını uygulama açılır açılmaz dinlemeye başlasın.
-      lazy: false,
-      create: (_) => AuthViewModel(
-        authRepository: authRepository,
-        userRepository: userRepository,
-      ),
+    return MultiProvider(
+      providers: [
+        Provider<MedicationRepository>.value(value: medicationRepository),
+        ChangeNotifierProvider<AuthViewModel>(
+          // Oturum olaylarını uygulama açılır açılmaz dinlemeye başlasın.
+          lazy: false,
+          create: (_) => AuthViewModel(
+            authRepository: authRepository,
+            userRepository: userRepository,
+          ),
+        ),
+      ],
       child: MaterialApp(
         // Başlık, yerelleştirme dosyasından okunur (görev yöneticisinde görünür).
         onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
