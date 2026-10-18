@@ -121,13 +121,13 @@ void main() {
     expect(viewModel.medications, isEmpty);
   });
 
-  test('retry yeniden yükler ve yeni akışı dinler', () async {
+  test('retry hemen loading yapar ve yeni akışı dinler', () async {
     repository.current.addError(Exception('okunamadı'));
     await pumpEventQueue();
 
-    final retrying = viewModel.retry();
+    viewModel.retry();
+
     expect(viewModel.status, MedicationListStatus.loading);
-    await retrying;
     expect(repository.controllers, hasLength(2));
 
     repository.current.add([_medication('a', 'Parol')]);
@@ -135,6 +135,18 @@ void main() {
 
     expect(viewModel.status, MedicationListStatus.ready);
     expect(viewModel.medications.map((m) => m.name), ['Parol']);
+  });
+
+  test('retry sonrası eski akıştan gelen veri yok sayılır', () async {
+    repository.current.addError(Exception('okunamadı'));
+    await pumpEventQueue();
+
+    viewModel.retry();
+    repository.controllers.first.add([_medication('x', 'Eski')]);
+    await pumpEventQueue();
+
+    expect(viewModel.status, MedicationListStatus.loading);
+    expect(viewModel.medications, isEmpty);
   });
 
   test('delete repository\'yi çağırır', () async {

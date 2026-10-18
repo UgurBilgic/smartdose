@@ -56,14 +56,15 @@ class MedicationListViewModel extends ChangeNotifier {
 
   /// Listeyi yeniden dinlemeye başlar (hata sonrası "tekrar dene").
   ///
-  /// Durum, eski dinleme bırakılmadan önce hemen [MedicationListStatus.loading]
+  /// Eski dinleme bırakılır (bırakılan dinlemeden artık olay gelmez) ve yeni
+  /// akış beklenmeden, hemen açılır. Durum [MedicationListStatus.loading]
   /// olur.
-  Future<void> retry() async {
+  void retry() {
+    if (_disposed) return;
+
+    unawaited(_subscription?.cancel());
     _status = MedicationListStatus.loading;
     _notify();
-
-    await _subscription?.cancel();
-    if (_disposed) return;
     _subscribe();
   }
 
