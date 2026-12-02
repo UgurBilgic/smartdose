@@ -114,6 +114,7 @@ void main() {
         medicationRepository: _FakeMedicationRepository(),
         scheduleRepository: FakeScheduleRepository(),
         doseLogRepository: FakeDoseLogRepository(),
+        careLinkRepository: FakeCareLinkRepository(),
       ),
     );
   }

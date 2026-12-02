@@ -10,11 +10,15 @@
 //
 // İlaç silinince o ilaca bağlı doz planları da silinir (yetim plan kalmasın,
 // hatırlatma ve istatistik bozulmasın).
+//
+// Liste her güncellendiğinde yerel katalogla olası ilaç etkileşimleri
+// hesaplanır ([interactionWarnings]).
 
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 
+import '../core/utils/interaction_checker.dart';
 import '../models/medication.dart';
 import '../repositories/medication_repository.dart';
 import '../repositories/schedule_repository.dart';
@@ -37,6 +41,7 @@ class MedicationListViewModel extends ChangeNotifier {
     required this._repository,
     required this._scheduleRepository,
     required this._uid,
+    this._interactionChecker = const InteractionChecker(),
   }) {
     _subscribe();
   }
@@ -44,9 +49,11 @@ class MedicationListViewModel extends ChangeNotifier {
   final MedicationRepository _repository;
   final ScheduleRepository _scheduleRepository;
   final String _uid;
+  final InteractionChecker _interactionChecker;
 
   StreamSubscription<List<Medication>>? _subscription;
   List<Medication> _medications = const [];
+  List<InteractionWarning> _interactionWarnings = const [];
   MedicationListStatus _status = MedicationListStatus.loading;
   bool _deleteFailed = false;
   bool _disposed = false;
@@ -56,6 +63,9 @@ class MedicationListViewModel extends ChangeNotifier {
 
   /// İlaçlar, son kullanma tarihine göre (en yakın önce).
   List<Medication> get medications => _medications;
+
+  /// Listedeki ilaçlar arasında bulunan olası etkileşimler (ciddi olan önce).
+  List<InteractionWarning> get interactionWarnings => _interactionWarnings;
 
   /// Son silme işlemi başarısız oldu mu.
   bool get deleteFailed => _deleteFailed;
@@ -117,11 +127,14 @@ class MedicationListViewModel extends ChangeNotifier {
     _subscription = _repository.watchAll(_uid).listen(
       (medications) {
         _medications = List.unmodifiable(medications);
+        _interactionWarnings =
+            List.unmodifiable(_interactionChecker.check(_medications));
         _status = MedicationListStatus.ready;
         _notify();
       },
       onError: (Object _) {
         _medications = const [];
+        _interactionWarnings = const [];
         _status = MedicationListStatus.error;
         _notify();
       },

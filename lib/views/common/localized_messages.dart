@@ -9,6 +9,7 @@
 // derleyici burada hata verir, metin eklemek unutulamaz.
 
 import '../../core/errors/auth_failure.dart';
+import '../../core/errors/care_link_failure.dart';
 import '../../core/utils/validators.dart';
 import '../../l10n/app_localizations.dart';
 
@@ -26,6 +27,20 @@ extension LocalizedMessages on AppLocalizations {
       AuthFailureCode.tooManyRequests => authErrorTooManyRequests,
       AuthFailureCode.networkError => authErrorNetwork,
       AuthFailureCode.unknown => authErrorUnknown,
+    };
+  }
+
+  /// Davet / bağlantı hatasının kullanıcıya gösterilecek metni.
+  String messageForCareLinkFailure(CareLinkFailureCode code) {
+    return switch (code) {
+      CareLinkFailureCode.invalidCode => linkErrorInvalidCode,
+      CareLinkFailureCode.notFound => linkErrorNotFound,
+      CareLinkFailureCode.expired => linkErrorExpired,
+      CareLinkFailureCode.network => linkErrorNetwork,
+      // codeTaken kullanıcıya ulaşmaz (yeni kod denenir); yine de genel metin.
+      CareLinkFailureCode.codeTaken ||
+      CareLinkFailureCode.unknown =>
+        linkErrorUnknown,
     };
   }
 

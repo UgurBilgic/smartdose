@@ -107,7 +107,7 @@ stateDiagram-v2
 | profileUnavailable | ProfileUnavailableScreen       |
 | needsRole          | RoleSelectionScreen            |
 | ready (hasta)      | PatientShell (Bugün / İlaçlarım / İstatistik) |
-| ready (bakıcı)     | HomePlaceholderScreen (2. tura kadar) |
+| ready (bakıcı)     | CaregiverHomeScreen (Hastalarım) |
 
 ## 4. Firestore veri modeli
 

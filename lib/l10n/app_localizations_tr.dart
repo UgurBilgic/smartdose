@@ -382,4 +382,101 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get authErrorUnknown => 'Bir şeyler ters gitti. Lütfen tekrar dene.';
+
+  @override
+  String interactionBannerTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count olası ilaç etkileşimi var',
+      one: '1 olası ilaç etkileşimi var',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get interactionBannerHint => 'Ayrıntılar için dokun.';
+
+  @override
+  String get interactionSheetTitle => 'Olası ilaç etkileşimleri';
+
+  @override
+  String get interactionSeverityMajor => 'Ciddi';
+
+  @override
+  String get interactionSeverityModerate => 'Orta';
+
+  @override
+  String interactionPair(String first, String second) {
+    return '$first + $second';
+  }
+
+  @override
+  String get interactionDisclaimer =>
+      'Bu liste sınırlı bir örnek veri setine dayanır ve tıbbi tavsiye değildir. İlaçlarını değiştirmeden önce doktoruna ya da eczacına danış.';
+
+  @override
+  String get inviteCaregiver => 'Bakıcı davet et';
+
+  @override
+  String get inviteInstructions =>
+      'Bu kodu bakıcına ver. Bakıcın uygulamada \"Hasta ekle\"ye dokunup kodu girince dozlarını görebilir.';
+
+  @override
+  String get inviteCodeLabel => 'Davet kodu';
+
+  @override
+  String get inviteCodeHint => '6 haneli kod';
+
+  @override
+  String inviteValidUntil(String dateTime) {
+    return '$dateTime tarihine kadar geçerli.';
+  }
+
+  @override
+  String get inviteNewCode => 'Yeni kod oluştur';
+
+  @override
+  String get inviteCreateFailed =>
+      'Davet kodu oluşturulamadı. İnternetini kontrol edip tekrar dene.';
+
+  @override
+  String get caregiverHomeTitle => 'Hastalarım';
+
+  @override
+  String get caregiverEmpty => 'Henüz bağlı hastan yok.';
+
+  @override
+  String get caregiverEmptyHint =>
+      'Hastandan davet kodunu iste ve \"Hasta ekle\" ile gir.';
+
+  @override
+  String get caregiverLoadFailed => 'Hasta listesi yüklenemedi.';
+
+  @override
+  String get addPatient => 'Hasta ekle';
+
+  @override
+  String get linkAction => 'Bağlan';
+
+  @override
+  String linkSuccess(String name) {
+    return '$name eklendi.';
+  }
+
+  @override
+  String get linkErrorInvalidCode => 'Kod 6 rakamdan oluşmalı.';
+
+  @override
+  String get linkErrorNotFound => 'Bu kodla bir davet bulunamadı.';
+
+  @override
+  String get linkErrorExpired =>
+      'Bu davetin süresi dolmuş. Hastandan yeni kod iste.';
+
+  @override
+  String get linkErrorNetwork => 'Bağlantı kurulamadı. İnternetini kontrol et.';
+
+  @override
+  String get linkErrorUnknown => 'Hasta eklenemedi. Lütfen tekrar dene.';
 }

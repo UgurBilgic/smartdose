@@ -18,6 +18,7 @@ import 'package:smartdose/models/enums/user_role.dart';
 import 'package:smartdose/models/medication.dart';
 import 'package:smartdose/models/user_profile.dart';
 import 'package:smartdose/repositories/auth_repository.dart';
+import 'package:smartdose/repositories/care_link_repository.dart';
 import 'package:smartdose/repositories/dose_log_repository.dart';
 import 'package:smartdose/repositories/medication_repository.dart';
 import 'package:smartdose/repositories/schedule_repository.dart';
@@ -28,8 +29,8 @@ import 'package:smartdose/views/auth/login_screen.dart';
 import 'package:smartdose/views/auth/profile_unavailable_screen.dart';
 import 'package:smartdose/views/auth/register_screen.dart';
 import 'package:smartdose/views/auth/role_selection_screen.dart';
+import 'package:smartdose/views/care/caregiver_home_screen.dart';
 import 'package:smartdose/views/common/splash_screen.dart';
-import 'package:smartdose/views/home/home_placeholder_screen.dart';
 import 'package:smartdose/views/home/patient_shell.dart';
 import 'package:smartdose/views/today/today_screen.dart';
 
@@ -168,6 +169,9 @@ void main() {
             ),
             Provider<ScheduleRepository>.value(value: FakeScheduleRepository()),
             Provider<DoseLogRepository>.value(value: FakeDoseLogRepository()),
+            Provider<CareLinkRepository>.value(
+              value: FakeCareLinkRepository(),
+            ),
             ChangeNotifierProvider<AuthViewModel>.value(value: viewModel),
           ],
           child: const AuthGate(),
@@ -239,13 +243,13 @@ void main() {
     expect(find.byType(TodayScreen), findsOneWidget);
   });
 
-  testWidgets('rolü bakıcı olan kullanıcı için yer tutucu ana ekran açılır',
+  testWidgets('rolü bakıcı olan kullanıcı için Hastalarım ekranı açılır',
       (tester) async {
     seedReadyProfile(role: UserRole.caregiver);
     await pumpGate(tester);
     await emit(tester, user);
 
-    expect(find.byType(HomePlaceholderScreen), findsOneWidget);
+    expect(find.byType(CaregiverHomeScreen), findsOneWidget);
     expect(find.byType(PatientShell), findsNothing);
   });
 

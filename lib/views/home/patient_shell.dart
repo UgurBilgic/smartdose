@@ -16,6 +16,9 @@
 // tutulur. Çıkış yapılırken zamanlayıcı durdurulur ve planlanmış tüm
 // bildirimler silinir (başka kullanıcıya ait hatırlatma kalmasın).
 //
+// [careLinkRepository] ve [patientName] verilirse Bugün çubuğunda "Bakıcı
+// davet et" düğmesi görünür ve InviteCaregiverScreen'i açar.
+//
 // [scannerBuilder], [now] ve [refreshInterval] testlerde kamera ve saat
 // yerine sahte değer takmak içindir.
 
@@ -23,12 +26,14 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../l10n/app_localizations.dart';
+import '../../repositories/care_link_repository.dart';
 import '../../repositories/dose_log_repository.dart';
 import '../../repositories/medication_repository.dart';
 import '../../repositories/schedule_repository.dart';
 import '../../services/notification_service.dart';
 import '../../services/reminder_scheduler.dart';
 import '../../viewmodels/auth_viewmodel.dart';
+import '../care/invite_caregiver_screen.dart';
 import '../medications/medication_list_screen.dart';
 import '../scan/scan_screen.dart';
 import '../stats/stats_screen.dart';
@@ -42,6 +47,8 @@ class PatientShell extends StatefulWidget {
     required this.scheduleRepository,
     required this.doseLogRepository,
     required this.uid,
+    this.careLinkRepository,
+    this.patientName,
     this.notificationService,
     this.scannerBuilder,
     this.now,
@@ -59,6 +66,12 @@ class PatientShell extends StatefulWidget {
 
   /// Kullanıcının kimliği.
   final String uid;
+
+  /// Bakıcı davetlerinin yazıldığı repository; null ise davet düğmesi yok.
+  final CareLinkRepository? careLinkRepository;
+
+  /// Bakıcının listesinde görünecek hasta adı; null ise davet düğmesi yok.
+  final String? patientName;
 
   /// Doz hatırlatma bildirimleri; null ise bildirim planlanmaz.
   final NotificationService? notificationService;
@@ -126,6 +139,24 @@ class _PatientShellState extends State<PatientShell> {
         bodyFor: _l10n.notificationBody,
       );
 
+  /// Bakıcı davet ekranını açar; davet için gerekenler yoksa null döner.
+  VoidCallback? get _inviteCaregiver {
+    final repository = widget.careLinkRepository;
+    final patientName = widget.patientName;
+    if (repository == null || patientName == null) return null;
+
+    return () => Navigator.of(context).push<void>(
+          MaterialPageRoute(
+            builder: (_) => InviteCaregiverScreen(
+              repository: repository,
+              patientUid: widget.uid,
+              patientName: patientName,
+              now: widget.now,
+            ),
+          ),
+        );
+  }
+
   /// Zamanlayıcıyı durdurur, planlanmış bildirimleri siler ve çıkış yapar.
   Future<void> _signOut() async {
     final authViewModel = context.read<AuthViewModel>();
@@ -157,6 +188,7 @@ class _PatientShellState extends State<PatientShell> {
             now: widget.now,
             refreshInterval: widget.refreshInterval,
             onSignOut: _signOut,
+            onInviteCaregiver: _inviteCaregiver,
           ),
           MedicationListScreen(
             repository: widget.medicationRepository,

@@ -21,7 +21,10 @@ class LocalNotificationService implements NotificationService {
       : _plugin = plugin ?? FlutterLocalNotificationsPlugin();
 
   static const String _channelId = 'dose_reminders';
-  static const String _androidIcon = '@mipmap/ic_launcher';
+  /// Durum çubuğu simgesi: Android yalnızca saydam zemin üzerindeki beyaz
+  /// şekli kullanır, bu yüzden renkli uygulama simgesi yerine ayrı bir
+  /// beyaz kapsül simgesi verilir (res/drawable-*/ic_notification.png).
+  static const String _androidIcon = '@drawable/ic_notification';
 
   final FlutterLocalNotificationsPlugin _plugin;
   Future<void>? _initialization;

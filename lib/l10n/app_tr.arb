@@ -615,5 +615,163 @@
   "authErrorUnknown": "Bir şeyler ters gitti. Lütfen tekrar dene.",
   "@authErrorUnknown": {
     "description": "Tanınmayan ya da beklenmeyen bir hata olduğunda gösterilen genel hata."
+  },
+
+  "interactionBannerTitle": "{count, plural, =1{1 olası ilaç etkileşimi var} other{{count} olası ilaç etkileşimi var}}",
+  "@interactionBannerTitle": {
+    "description": "İlaç listesinin üstünde, ilaçlar arasında etkileşim bulunduğunda gösterilen uyarı başlığı.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+
+  "interactionBannerHint": "Ayrıntılar için dokun.",
+  "@interactionBannerHint": {
+    "description": "Etkileşim uyarısının altındaki ipucu."
+  },
+
+  "interactionSheetTitle": "Olası ilaç etkileşimleri",
+  "@interactionSheetTitle": {
+    "description": "Etkileşim ayrıntılarını gösteren alt sayfanın başlığı."
+  },
+
+  "interactionSeverityMajor": "Ciddi",
+  "@interactionSeverityMajor": {
+    "description": "Ciddi etkileşim etiketi."
+  },
+
+  "interactionSeverityModerate": "Orta",
+  "@interactionSeverityModerate": {
+    "description": "Orta düzey etkileşim etiketi."
+  },
+
+  "interactionPair": "{first} + {second}",
+  "@interactionPair": {
+    "description": "Etkileşen iki ilacın adını birlikte gösteren başlık.",
+    "placeholders": {
+      "first": {
+        "type": "String",
+        "example": "Aspirin"
+      },
+      "second": {
+        "type": "String",
+        "example": "Coumadin"
+      }
+    }
+  },
+
+  "interactionDisclaimer": "Bu liste sınırlı bir örnek veri setine dayanır ve tıbbi tavsiye değildir. İlaçlarını değiştirmeden önce doktoruna ya da eczacına danış.",
+  "@interactionDisclaimer": {
+    "description": "Etkileşim ayrıntılarının altındaki uyarı metni."
+  },
+
+  "inviteCaregiver": "Bakıcı davet et",
+  "@inviteCaregiver": {
+    "description": "Hastanın bakıcı davet kodu oluşturduğu düğme ve ekran başlığı."
+  },
+
+  "inviteInstructions": "Bu kodu bakıcına ver. Bakıcın uygulamada \"Hasta ekle\"ye dokunup kodu girince dozlarını görebilir.",
+  "@inviteInstructions": {
+    "description": "Davet ekranındaki açıklama."
+  },
+
+  "inviteCodeLabel": "Davet kodu",
+  "@inviteCodeLabel": {
+    "description": "Davet kodunun etiketi."
+  },
+
+  "inviteCodeHint": "6 haneli kod",
+  "@inviteCodeHint": {
+    "description": "Davet kodu alanının ipucu."
+  },
+
+  "inviteValidUntil": "{dateTime} tarihine kadar geçerli.",
+  "@inviteValidUntil": {
+    "description": "Davet kodunun geçerlilik sonu.",
+    "placeholders": {
+      "dateTime": {
+        "type": "String",
+        "example": "03.12.2026 14:30"
+      }
+    }
+  },
+
+  "inviteNewCode": "Yeni kod oluştur",
+  "@inviteNewCode": {
+    "description": "Yeni davet kodu üreten düğme."
+  },
+
+  "inviteCreateFailed": "Davet kodu oluşturulamadı. İnternetini kontrol edip tekrar dene.",
+  "@inviteCreateFailed": {
+    "description": "Davet kodu oluşturulamadığında gösterilen hata."
+  },
+
+  "caregiverHomeTitle": "Hastalarım",
+  "@caregiverHomeTitle": {
+    "description": "Bakıcı ana ekranının başlığı."
+  },
+
+  "caregiverEmpty": "Henüz bağlı hastan yok.",
+  "@caregiverEmpty": {
+    "description": "Bakıcının bağlı hastası yokken gösterilen mesaj."
+  },
+
+  "caregiverEmptyHint": "Hastandan davet kodunu iste ve \"Hasta ekle\" ile gir.",
+  "@caregiverEmptyHint": {
+    "description": "Bakıcının boş listesindeki ipucu."
+  },
+
+  "caregiverLoadFailed": "Hasta listesi yüklenemedi.",
+  "@caregiverLoadFailed": {
+    "description": "Bakıcının hasta listesi okunamadığında gösterilen hata."
+  },
+
+  "addPatient": "Hasta ekle",
+  "@addPatient": {
+    "description": "Bakıcının davet koduyla hasta eklediği düğme ve pencere başlığı."
+  },
+
+  "linkAction": "Bağlan",
+  "@linkAction": {
+    "description": "Davet kodu penceresinin onay düğmesi."
+  },
+
+  "linkSuccess": "{name} eklendi.",
+  "@linkSuccess": {
+    "description": "Hasta bağlantısı kurulunca gösterilen mesaj.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Ayşe"
+      }
+    }
+  },
+
+  "linkErrorInvalidCode": "Kod 6 rakamdan oluşmalı.",
+  "@linkErrorInvalidCode": {
+    "description": "Davet kodu biçimi hatalıyken gösterilen hata."
+  },
+
+  "linkErrorNotFound": "Bu kodla bir davet bulunamadı.",
+  "@linkErrorNotFound": {
+    "description": "Davet bulunamadığında gösterilen hata."
+  },
+
+  "linkErrorExpired": "Bu davetin süresi dolmuş. Hastandan yeni kod iste.",
+  "@linkErrorExpired": {
+    "description": "Davetin süresi dolduğunda gösterilen hata."
+  },
+
+  "linkErrorNetwork": "Bağlantı kurulamadı. İnternetini kontrol et.",
+  "@linkErrorNetwork": {
+    "description": "Ağ hatasında gösterilen hata."
+  },
+
+  "linkErrorUnknown": "Hasta eklenemedi. Lütfen tekrar dene.",
+  "@linkErrorUnknown": {
+    "description": "Bilinmeyen bağlantı hatasında gösterilen hata."
   }
 }

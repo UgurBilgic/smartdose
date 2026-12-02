@@ -276,4 +276,36 @@ void main() {
     expect(scheduleRepository.saved.single.times, ['08:00']);
     expect(find.text('Doz planı'), findsNothing);
   });
+
+  testWidgets('etkileşim yoksa uyarı kartı görünmez', (tester) async {
+    await pumpScreen(tester);
+    repository.emit([_medication('a', 'Parol', DateTime(2027, 3, 31))]);
+    await tester.pump();
+
+    expect(find.text('1 olası ilaç etkileşimi var'), findsNothing);
+  });
+
+  testWidgets('etkileşim uyarısı ve ayrıntı sayfası gösterilir',
+      (tester) async {
+    await pumpScreen(tester);
+    repository.emit([
+      _medication('a', 'Aspirin', DateTime(2027, 3, 31)),
+      _medication('b', 'Varfarin', DateTime(2027, 3, 31)),
+    ]);
+    await tester.pump();
+
+    expect(find.text('1 olası ilaç etkileşimi var'), findsOneWidget);
+
+    await tester.tap(find.text('1 olası ilaç etkileşimi var'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Olası ilaç etkileşimleri'), findsOneWidget);
+    expect(find.text('Aspirin + Varfarin'), findsOneWidget);
+    expect(find.text('Ciddi'), findsOneWidget);
+    expect(
+      find.text('Birlikte kullanım kanama riskini belirgin şekilde artırır.'),
+      findsOneWidget,
+    );
+    expect(find.textContaining('tıbbi tavsiye değildir'), findsOneWidget);
+  });
 }

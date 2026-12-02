@@ -777,6 +777,162 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Bir şeyler ters gitti. Lütfen tekrar dene.'**
   String get authErrorUnknown;
+
+  /// İlaç listesinin üstünde, ilaçlar arasında etkileşim bulunduğunda gösterilen uyarı başlığı.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count, plural, =1{1 olası ilaç etkileşimi var} other{{count} olası ilaç etkileşimi var}}'**
+  String interactionBannerTitle(int count);
+
+  /// Etkileşim uyarısının altındaki ipucu.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ayrıntılar için dokun.'**
+  String get interactionBannerHint;
+
+  /// Etkileşim ayrıntılarını gösteren alt sayfanın başlığı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Olası ilaç etkileşimleri'**
+  String get interactionSheetTitle;
+
+  /// Ciddi etkileşim etiketi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ciddi'**
+  String get interactionSeverityMajor;
+
+  /// Orta düzey etkileşim etiketi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Orta'**
+  String get interactionSeverityModerate;
+
+  /// Etkileşen iki ilacın adını birlikte gösteren başlık.
+  ///
+  /// In tr, this message translates to:
+  /// **'{first} + {second}'**
+  String interactionPair(String first, String second);
+
+  /// Etkileşim ayrıntılarının altındaki uyarı metni.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu liste sınırlı bir örnek veri setine dayanır ve tıbbi tavsiye değildir. İlaçlarını değiştirmeden önce doktoruna ya da eczacına danış.'**
+  String get interactionDisclaimer;
+
+  /// Hastanın bakıcı davet kodu oluşturduğu düğme ve ekran başlığı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bakıcı davet et'**
+  String get inviteCaregiver;
+
+  /// Davet ekranındaki açıklama.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu kodu bakıcına ver. Bakıcın uygulamada \"Hasta ekle\"ye dokunup kodu girince dozlarını görebilir.'**
+  String get inviteInstructions;
+
+  /// Davet kodunun etiketi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Davet kodu'**
+  String get inviteCodeLabel;
+
+  /// Davet kodu alanının ipucu.
+  ///
+  /// In tr, this message translates to:
+  /// **'6 haneli kod'**
+  String get inviteCodeHint;
+
+  /// Davet kodunun geçerlilik sonu.
+  ///
+  /// In tr, this message translates to:
+  /// **'{dateTime} tarihine kadar geçerli.'**
+  String inviteValidUntil(String dateTime);
+
+  /// Yeni davet kodu üreten düğme.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni kod oluştur'**
+  String get inviteNewCode;
+
+  /// Davet kodu oluşturulamadığında gösterilen hata.
+  ///
+  /// In tr, this message translates to:
+  /// **'Davet kodu oluşturulamadı. İnternetini kontrol edip tekrar dene.'**
+  String get inviteCreateFailed;
+
+  /// Bakıcı ana ekranının başlığı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hastalarım'**
+  String get caregiverHomeTitle;
+
+  /// Bakıcının bağlı hastası yokken gösterilen mesaj.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz bağlı hastan yok.'**
+  String get caregiverEmpty;
+
+  /// Bakıcının boş listesindeki ipucu.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hastandan davet kodunu iste ve \"Hasta ekle\" ile gir.'**
+  String get caregiverEmptyHint;
+
+  /// Bakıcının hasta listesi okunamadığında gösterilen hata.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hasta listesi yüklenemedi.'**
+  String get caregiverLoadFailed;
+
+  /// Bakıcının davet koduyla hasta eklediği düğme ve pencere başlığı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hasta ekle'**
+  String get addPatient;
+
+  /// Davet kodu penceresinin onay düğmesi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bağlan'**
+  String get linkAction;
+
+  /// Hasta bağlantısı kurulunca gösterilen mesaj.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} eklendi.'**
+  String linkSuccess(String name);
+
+  /// Davet kodu biçimi hatalıyken gösterilen hata.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kod 6 rakamdan oluşmalı.'**
+  String get linkErrorInvalidCode;
+
+  /// Davet bulunamadığında gösterilen hata.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu kodla bir davet bulunamadı.'**
+  String get linkErrorNotFound;
+
+  /// Davetin süresi dolduğunda gösterilen hata.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu davetin süresi dolmuş. Hastandan yeni kod iste.'**
+  String get linkErrorExpired;
+
+  /// Ağ hatasında gösterilen hata.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bağlantı kurulamadı. İnternetini kontrol et.'**
+  String get linkErrorNetwork;
+
+  /// Bilinmeyen bağlantı hatasında gösterilen hata.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hasta eklenemedi. Lütfen tekrar dene.'**
+  String get linkErrorUnknown;
 }
 
 class _AppLocalizationsDelegate

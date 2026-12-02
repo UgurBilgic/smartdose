@@ -10,6 +10,10 @@
 // Ekleme girişleri: "Karekodla ekle" (ScanScreen -> MedicationFormScreen) ve
 // çubuktaki "Elle ekle". Her ilaç kartında "Doz planı ekle" düğmesi
 // ScheduleFormScreen'i açar. Silme, onay penceresinden sonra yapılır.
+//
+// İlaçlar arasında olası etkileşim varsa listenin üstünde bir uyarı kartı
+// görünür; dokununca alt sayfada çiftler, ciddiyet (ikon + renk + yazı),
+// açıklama ve "tıbbi tavsiye değildir" uyarısı gösterilir.
 // Gezinme bu ekranın işidir (Navigator.push); kayıt başarılı olunca tarama
 // ekranı da kapanır.
 //
@@ -19,7 +23,9 @@
 import 'package:flutter/material.dart';
 
 import '../../core/utils/gs1_parser.dart';
+import '../../core/utils/interaction_checker.dart';
 import '../../l10n/app_localizations.dart';
+import '../../models/drug_interaction.dart';
 import '../../models/medication.dart';
 import '../../repositories/medication_repository.dart';
 import '../../repositories/schedule_repository.dart';
@@ -154,6 +160,16 @@ class _MedicationListScreenState extends State<MedicationListScreen> {
     );
   }
 
+  /// Etkileşim ayrıntılarını alt sayfada gösterir.
+  void _showInteractions(List<InteractionWarning> warnings) {
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (_) => _InteractionSheet(warnings: warnings),
+    );
+  }
+
   /// Onay alıp ilacı siler; başarısız olursa uyarı gösterir.
   Future<void> _confirmDelete(Medication medication) async {
     final l10n = AppLocalizations.of(context);
@@ -236,12 +252,21 @@ class _MedicationListScreenState extends State<MedicationListScreen> {
                   );
                 }
                 final now = _now();
+                final warnings = _viewModel.interactionWarnings;
+                // Etkileşim varsa ilk satır uyarı kartıdır.
+                final offset = warnings.isEmpty ? 0 : 1;
                 return ListView.builder(
                   // Alttaki kayan düğmenin son kartı kapatmaması için boşluk.
                   padding: const EdgeInsets.fromLTRB(16, 16, 16, 96),
-                  itemCount: medications.length,
+                  itemCount: medications.length + offset,
                   itemBuilder: (context, index) {
-                    final medication = medications[index];
+                    if (index < offset) {
+                      return _InteractionBanner(
+                        count: warnings.length,
+                        onTap: () => _showInteractions(warnings),
+                      );
+                    }
+                    final medication = medications[index - offset];
                     return _MedicationTile(
                       medication: medication,
                       status: _expiryStatusOf(medication.expiryDate, now),
@@ -399,6 +424,139 @@ class _MessageView extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// Listenin üstünde, etkileşim sayısını gösteren dokunulabilir uyarı kartı.
+class _InteractionBanner extends StatelessWidget {
+  const _InteractionBanner({required this.count, required this.onTap});
+
+  final int count;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final colors = Theme.of(context).colorScheme;
+
+    return Card(
+      margin: const EdgeInsets.only(bottom: 12),
+      color: colors.errorContainer,
+      child: ListTile(
+        contentPadding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+        leading: Icon(Icons.warning_amber_rounded,
+            color: colors.onErrorContainer),
+        title: Text(
+          l10n.interactionBannerTitle(count),
+          style: TextStyle(
+            color: colors.onErrorContainer,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        subtitle: Text(
+          l10n.interactionBannerHint,
+          style: TextStyle(color: colors.onErrorContainer),
+        ),
+        trailing: Icon(Icons.chevron_right, color: colors.onErrorContainer),
+        onTap: onTap,
+      ),
+    );
+  }
+}
+
+/// Etkileşim ayrıntılarını listeleyen alt sayfa.
+class _InteractionSheet extends StatelessWidget {
+  const _InteractionSheet({required this.warnings});
+
+  final List<InteractionWarning> warnings;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+
+    return SafeArea(
+      child: ConstrainedBox(
+        constraints: BoxConstraints(
+          maxHeight: MediaQuery.sizeOf(context).height * 0.8,
+        ),
+        child: ListView(
+          shrinkWrap: true,
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+          children: [
+            Text(l10n.interactionSheetTitle,
+                style: theme.textTheme.titleLarge),
+            const SizedBox(height: 16),
+            for (final warning in warnings)
+              Card(
+                margin: const EdgeInsets.only(bottom: 12),
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        l10n.interactionPair(
+                          warning.first.name,
+                          warning.second.name,
+                        ),
+                        style: theme.textTheme.titleMedium,
+                      ),
+                      const SizedBox(height: 8),
+                      _SeverityLabel(
+                          severity: warning.interaction.severity),
+                      const SizedBox(height: 8),
+                      Text(
+                        warning.interaction.description,
+                        style: theme.textTheme.bodyLarge,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            Text(l10n.interactionDisclaimer,
+                style: theme.textTheme.bodyMedium),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Etkileşim ciddiyetini ikon, renk ve yazıyla gösteren etiket.
+class _SeverityLabel extends StatelessWidget {
+  const _SeverityLabel({required this.severity});
+
+  final InteractionSeverity severity;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final isMajor = severity == InteractionSeverity.major;
+    final color =
+        isMajor ? theme.colorScheme.error : theme.colorScheme.tertiary;
+
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(
+          isMajor ? Icons.error_outline : Icons.info_outline,
+          size: 18,
+          color: color,
+        ),
+        const SizedBox(width: 6),
+        Text(
+          isMajor
+              ? l10n.interactionSeverityMajor
+              : l10n.interactionSeverityModerate,
+          style: theme.textTheme.bodyMedium?.copyWith(
+            color: color,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+      ],
     );
   }
 }

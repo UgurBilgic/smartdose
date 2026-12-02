@@ -1,11 +1,18 @@
 // test/helpers/fake_repositories.dart
 //
-// Birden çok testin paylaştığı, elle yazılmış sahte repository'ler. İkisi de
-// boş veri yayar; yalnızca kabuk ve uygulama testlerinde Bugün ekranının
-// yüklenebilmesi için gerekir.
+// Birden çok testin paylaştığı, elle yazılmış sahte repository'ler. Plan ve
+// doz kaydı fake'leri boş veri yayar (kabuk ve uygulama testlerinde Bugün
+// ekranının yüklenebilmesi için). FakeCareLinkRepository davetleri ve
+// bağlantıları bellekte tutar; hata alanlarıyla başarısızlık denenir.
 
+import 'dart:async';
+
+import 'package:smartdose/core/errors/care_link_failure.dart';
+import 'package:smartdose/models/care_link.dart';
+import 'package:smartdose/models/caregiver_invite.dart';
 import 'package:smartdose/models/dose_log.dart';
 import 'package:smartdose/models/schedule.dart';
+import 'package:smartdose/repositories/care_link_repository.dart';
 import 'package:smartdose/repositories/dose_log_repository.dart';
 import 'package:smartdose/repositories/schedule_repository.dart';
 
@@ -51,4 +58,85 @@ class FakeDoseLogRepository implements DoseLogRepository {
 
   @override
   Future<void> save(String uid, DoseLog log) async {}
+}
+
+/// Davetleri ve bağlantıları bellekte tutan sahte repository.
+///
+/// watchForCaregiver dinlenmeye başlayınca o anki [links] listesini hemen
+/// yayar; [emitLinks] ile yeni liste verilir, [emitError] ile akış hatası.
+class FakeCareLinkRepository implements CareLinkRepository {
+  /// Kayıtlı davetler (kod -> davet).
+  final Map<String, CaregiverInvite> invites = {};
+
+  /// Bakıcıya ait bağlantılar (akışın yaydığı liste).
+  List<CareLink> links = [];
+
+  /// createInvite ile başarıyla yazılan davetler.
+  final List<CaregiverInvite> createdInvites = [];
+
+  /// saveLink ile yazılan bağlantılar.
+  final List<CareLink> savedLinks = [];
+
+  /// Açılan izleme akışları.
+  final List<StreamController<List<CareLink>>> controllers = [];
+
+  /// Doluysa createInvite bu hatayı fırlatır.
+  Object? createFailure;
+
+  /// Doluysa getInvite bu hatayı fırlatır.
+  Object? getFailure;
+
+  /// Doluysa saveLink bu hatayı fırlatır.
+  Object? saveFailure;
+
+  @override
+  Future<void> createInvite(CaregiverInvite invite) async {
+    final failure = createFailure;
+    if (failure != null) throw failure;
+    if (invites.containsKey(invite.code)) {
+      throw const CareLinkFailure(CareLinkFailureCode.codeTaken);
+    }
+    invites[invite.code] = invite;
+    createdInvites.add(invite);
+  }
+
+  @override
+  Future<CaregiverInvite?> getInvite(String code) async {
+    final failure = getFailure;
+    if (failure != null) throw failure;
+    return invites[code];
+  }
+
+  @override
+  Future<void> saveLink(CareLink link) async {
+    final failure = saveFailure;
+    if (failure != null) throw failure;
+    savedLinks.add(link);
+  }
+
+  @override
+  Stream<List<CareLink>> watchForCaregiver(String caregiverUid) {
+    late final StreamController<List<CareLink>> controller;
+    controller = StreamController<List<CareLink>>(
+      onListen: () => controller.add(links),
+    );
+    controllers.add(controller);
+    return controller.stream;
+  }
+
+  /// Listeyi değiştirip son akıştan yayar.
+  void emitLinks(List<CareLink> value) {
+    links = value;
+    controllers.last.add(value);
+  }
+
+  /// Son akışa hata verir.
+  void emitError() => controllers.last.addError(Exception('okunamadı'));
+
+  /// Akışları kapatır (dinleyicisi olmayanlar için sonuç beklenmez).
+  void dispose() {
+    for (final controller in controllers) {
+      unawaited(controller.close());
+    }
+  }
 }

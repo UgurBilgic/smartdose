@@ -154,7 +154,13 @@ void main() {
   });
 
   /// Ekranı Türkçe yerelleştirme ve tema ile basar.
-  Future<void> pumpScreen(WidgetTester tester, {bool withSignOut = true}) {
+  Future<void> pumpScreen(
+    WidgetTester tester, {
+    bool withSignOut = true,
+    bool readOnly = false,
+    String? title,
+    VoidCallback? onInviteCaregiver,
+  }) {
     tester.view.physicalSize = const Size(800, 1600);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -172,6 +178,9 @@ void main() {
           uid: 'uid-1',
           now: () => currentNow,
           onSignOut: withSignOut ? () => signOutCount++ : null,
+          readOnly: readOnly,
+          title: title,
+          onInviteCaregiver: onInviteCaregiver,
         ),
       ),
     );
@@ -296,5 +305,28 @@ void main() {
     await pumpScreen(tester, withSignOut: false);
 
     expect(find.byTooltip('Çıkış yap'), findsNothing);
+  });
+
+  testWidgets('salt okunur görünümde başlık hasta adı, düğmeler yok',
+      (tester) async {
+    currentNow = DateTime(2026, 10, 19, 11);
+    await pumpScreen(tester, withSignOut: false, readOnly: true, title: 'Ayşe');
+    await loadAll(tester);
+
+    expect(find.text('Ayşe'), findsOneWidget);
+    expect(find.text('Bugün'), findsNothing);
+    expect(find.text('Kaçırıldı'), findsOneWidget);
+    expect(find.text('Aldım'), findsNothing);
+    expect(find.text('Atla'), findsNothing);
+  });
+
+  testWidgets('bakıcı davet düğmesi onInviteCaregiver\'ı çağırır',
+      (tester) async {
+    var inviteCount = 0;
+    await pumpScreen(tester, onInviteCaregiver: () => inviteCount++);
+
+    await tester.tap(find.byTooltip('Bakıcı davet et'));
+
+    expect(inviteCount, 1);
   });
 }

@@ -11,6 +11,10 @@
 // ve yazıyla gösterilir. [refreshInterval] verilirse ViewModel zamanı düzenli
 // yeniler (bekleyen doz kaçırıldıya döner, gece yarısı gün değişir);
 // testlerde verilmez. [onSignOut] verilirse çubukta çıkış düğmesi görünür.
+// [onInviteCaregiver] verilirse çubukta "Bakıcı davet et" düğmesi görünür.
+//
+// Bakıcı, hastasının dozlarını [readOnly] ile izler: "aldım / atla"
+// düğmeleri gizlenir, başlık olarak [title] (hasta adı) gösterilir.
 
 import 'package:flutter/material.dart';
 
@@ -30,6 +34,9 @@ class TodayScreen extends StatefulWidget {
     required this.medicationRepository,
     required this.uid,
     this.onSignOut,
+    this.onInviteCaregiver,
+    this.title,
+    this.readOnly = false,
     this.now,
     this.refreshInterval,
   });
@@ -48,6 +55,15 @@ class TodayScreen extends StatefulWidget {
 
   /// Doluysa çubukta çıkış düğmesi gösterilir ve dokunulunca çağrılır.
   final VoidCallback? onSignOut;
+
+  /// Doluysa çubukta "Bakıcı davet et" düğmesi gösterilir.
+  final VoidCallback? onInviteCaregiver;
+
+  /// Çubuk başlığı; null ise "Bugün" yazılır.
+  final String? title;
+
+  /// Doğruysa dozlar yalnızca gösterilir, işaretlenemez (bakıcı görünümü).
+  final bool readOnly;
 
   /// Şimdiki zamanı üretir; verilmezse sistem saati kullanılır.
   final DateTime Function()? now;
@@ -101,8 +117,14 @@ class _TodayScreenState extends State<TodayScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(l10n.today),
+        title: Text(widget.title ?? l10n.today),
         actions: [
+          if (widget.onInviteCaregiver != null)
+            IconButton(
+              tooltip: l10n.inviteCaregiver,
+              icon: const Icon(Icons.person_add_alt_1),
+              onPressed: widget.onInviteCaregiver,
+            ),
           if (widget.onSignOut != null)
             IconButton(
               tooltip: l10n.signOut,
@@ -152,6 +174,7 @@ class _TodayScreenState extends State<TodayScreen> {
                         medicationName: dose.medicationName,
                         note: dose.slot.doseNote,
                         status: dose.slot.status,
+                        readOnly: widget.readOnly,
                         onTake: () => _act(() => _viewModel.take(dose.slot)),
                         onSkip: () => _act(() => _viewModel.skip(dose.slot)),
                       ),
@@ -219,6 +242,7 @@ class _DoseCard extends StatelessWidget {
     required this.medicationName,
     required this.note,
     required this.status,
+    required this.readOnly,
     required this.onTake,
     required this.onSkip,
   });
@@ -230,6 +254,9 @@ class _DoseCard extends StatelessWidget {
   /// Null ise doz bekliyor.
   final DoseStatus? status;
 
+  /// Doğruysa "aldım / atla" düğmeleri gösterilmez.
+  final bool readOnly;
+
   final VoidCallback onTake;
   final VoidCallback onSkip;
 
@@ -240,7 +267,8 @@ class _DoseCard extends StatelessWidget {
     final note = this.note;
 
     // Sonuçlanmamış (bekleyen) ve kaçırılmış dozlar işaretlenebilir.
-    final isActionable = status == null || status == DoseStatus.missed;
+    final isActionable =
+        !readOnly && (status == null || status == DoseStatus.missed);
 
     return Card(
       margin: const EdgeInsets.only(bottom: 12),

@@ -18,8 +18,31 @@ Bitirme projesi olarak geliştirilmektedir.
 | Hatırlatma bildirimi, "aldım / atladım"    | Hazır              |
 | Haftalık uyum istatistiği, SKT uyarısı     | Hazır              |
 | Çevrimdışı destek (Firestore önbelleği)    | Hazır              |
-| Bakıcı bağlantısı ve atlanan doz bildirimi | Planlandı (2. tur) |
-| İlaç etkileşim kontrolü (RxNav)            | Planlandı (2. tur) |
+| Bakıcı davet kodu ve canlı izleme          | Hazır              |
+| Atlanan dozda bakıcıya anlık bildirim      | Kapsam dışı (*)    |
+| İlaç etkileşim kontrolü (yerel katalog)    | Hazır              |
+
+(*) Uygulama kapalıyken bildirim göndermek sunucu tarafı kod (Cloud Functions)
+ve ücretli Firebase planı gerektirir. Bunun yerine bakıcı, hastanın kaçırılan
+dozlarını uygulamada canlı ve kırmızı olarak görür.
+
+## Bakıcı bağlantısı
+
+Hasta, Bugün ekranındaki "Bakıcı davet et" düğmesiyle 24 saat geçerli, 6
+haneli bir kod üretir (`invites/{kod}`). Bakıcı "Hasta ekle" ile kodu girer;
+uygulama davetin varlığını ve süresini denetleyip `links/{hasta_bakıcı}`
+bağlantısını yazar. Güvenlik kuralları bağlantıyı yalnızca geçerli bir davetle
+kabul eder ve bakıcıya hastanın ilaç, plan ve doz kayıtları için **yalnızca
+okuma** izni verir.
+
+## İlaç etkileşimleri
+
+RxNav'ın (NLM) etkileşim API'si 2 Ocak 2024'te kapatıldığı için uygulamayla
+birlikte gelen küçük, çevrimdışı bir katalog kullanılır
+(`lib/core/data/interaction_catalog.dart`, 30 etken madde çifti). İlaçların
+etken madde alanı ve adı Türkçe karakterlerden bağımsız olarak taranır;
+olası etkileşimler İlaçlarım ekranının üstünde gösterilir. Liste eksiksiz
+değildir ve tıbbi tavsiye yerine geçmez.
 
 ## Teknoloji
 
@@ -56,7 +79,8 @@ users/{uid}                 displayName, email, role, fcmToken, createdAt
 ├── medications/{id}
 ├── schedules/{id}
 └── doseLogs/{id}
-links/{linkId}              (2. tur: bakıcı bağlantısı)
+invites/{code}              patientUid, patientName, createdAt, expiresAt
+links/{patientUid_caregiverUid}  patientUid, caregiverUid, patientName, inviteCode, createdAt
 ```
 
 Doz kayıtlarında yalnızca "alındı" ve "atlandı" saklanır; "bekliyor" ve

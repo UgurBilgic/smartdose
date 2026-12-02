@@ -187,6 +187,36 @@ void main() {
     expect(viewModel.deleteFailed, isFalse);
   });
 
+  test('etkileşen ilaçlar için uyarı hesaplanır', () async {
+    repository.current.add([
+      _medication('a', 'Aspirin'),
+      _medication('b', 'Varfarin'),
+      _medication('c', 'Parol'),
+    ]);
+    await pumpEventQueue();
+
+    // Varfarin hem aspirinle (ciddi) hem parasetamolle (orta) etkileşir.
+    final warnings = viewModel.interactionWarnings;
+    expect(warnings, hasLength(2));
+    expect(warnings.first.first.name, 'Aspirin');
+    expect(warnings.first.second.name, 'Varfarin');
+    expect(warnings.last.second.name, 'Parol');
+  });
+
+  test('akış hatasında etkileşim uyarıları temizlenir', () async {
+    repository.current.add([
+      _medication('a', 'Aspirin'),
+      _medication('b', 'Varfarin'),
+    ]);
+    await pumpEventQueue();
+    expect(viewModel.interactionWarnings, isNotEmpty);
+
+    repository.current.addError(Exception('okunamadı'));
+    await pumpEventQueue();
+
+    expect(viewModel.interactionWarnings, isEmpty);
+  });
+
   test('dispose akış dinlemesini bırakır', () async {
     // setUp'taki ViewModel tearDown'da dispose edilir; burada ayrı bir tane
     // kurulur ki aynı nesne iki kez dispose edilmesin.
