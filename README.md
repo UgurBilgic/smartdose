@@ -126,6 +126,15 @@ flutter analyze
 flutter test
 ```
 
+Firestore güvenlik kuralları emülatörde ayrıca test edilir (Node 20+, Java 21+
+ve Firebase CLI gerekir):
+
+```bash
+cd firestore_tests
+npm install
+npm test
+```
+
 Testler `lib/` yapısını aynalar. Firebase başlatılmaz; repository'ler ve
 bildirim servisi yerine elle yazılmış fake sınıflar kullanılır (ortak olanlar
 `test/helpers/` altında). Saat dışarıdan verildiği için zamana bağlı

@@ -46,3 +46,8 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Firestore kural testleri (npm ve emülatör çıktıları)
+firestore_tests/node_modules/
+firestore-debug.log
+firestore_tests/firestore-debug.log
