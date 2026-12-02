@@ -7,6 +7,9 @@
 // Akış hata verirse durum [MedicationListStatus.error] olur ve [retry] ile
 // yeniden dinlenir. Silme başarısız olursa [deleteFailed] doğru olur; ekran
 // uyarıyı gösterdikten sonra [clearDeleteFailure] çağırır.
+//
+// İlaç silinince o ilaca bağlı doz planları da silinir (yetim plan kalmasın,
+// hatırlatma ve istatistik bozulmasın).
 
 import 'dart:async';
 
@@ -14,6 +17,7 @@ import 'package:flutter/foundation.dart';
 
 import '../models/medication.dart';
 import '../repositories/medication_repository.dart';
+import '../repositories/schedule_repository.dart';
 
 /// Liste ekranının durumu.
 enum MedicationListStatus {
@@ -31,12 +35,14 @@ enum MedicationListStatus {
 class MedicationListViewModel extends ChangeNotifier {
   MedicationListViewModel({
     required this._repository,
+    required this._scheduleRepository,
     required this._uid,
   }) {
     _subscribe();
   }
 
   final MedicationRepository _repository;
+  final ScheduleRepository _scheduleRepository;
   final String _uid;
 
   StreamSubscription<List<Medication>>? _subscription;
@@ -68,7 +74,13 @@ class MedicationListViewModel extends ChangeNotifier {
     _subscribe();
   }
 
-  /// [medicationId] kimlikli ilacı siler. Liste, akıştan güncellenir.
+  /// [medicationId] kimlikli ilacı ve ona bağlı doz planlarını siler.
+  /// Liste, akıştan güncellenir.
+  ///
+  /// Önce ilaç silinir; ilaç silinemezse planlara dokunulmaz ve
+  /// [deleteFailed] doğru olur. Planlar silinemezse ilaç yine silinmiş
+  /// sayılır: Bugün ekranı ve hatırlatmalar ilacı olmayan planları zaten
+  /// gösterir/planlamaz, bu yüzden kullanıcıya hata gösterilmez.
   Future<void> delete(String medicationId) async {
     _deleteFailed = false;
     try {
@@ -76,6 +88,13 @@ class MedicationListViewModel extends ChangeNotifier {
     } catch (_) {
       _deleteFailed = true;
       _notify();
+      return;
+    }
+
+    try {
+      await _scheduleRepository.deleteForMedication(_uid, medicationId);
+    } catch (_) {
+      // Yetim planlar arayüzde gizlenir; sessizce geçilir.
     }
   }
 

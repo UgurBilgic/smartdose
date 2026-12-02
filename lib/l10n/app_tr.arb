@@ -182,7 +182,7 @@
     "description": "Hasta ana ekranı geçici olarak boşken gösterilen açıklama."
   },
 
-  "homeCaregiverPlaceholder": "Hastalarının dozları burada görünecek.",
+  "homeCaregiverPlaceholder": "Hastanı davet koduyla bağlayıp dozlarını izleme özelliği yakında eklenecek.",
   "@homeCaregiverPlaceholder": {
     "description": "Bakıcı ana ekranı geçici olarak boşken gösterilen açıklama."
   },

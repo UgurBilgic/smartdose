@@ -9,14 +9,16 @@ flowchart TD
     V["Views<br/>(ekranlar, widget'lar)"]
     VM["ViewModels<br/>(ChangeNotifier)"]
     R["Repositories<br/>(soyut sözleşmeler)"]
-    S["Services<br/>(FirebaseAuth sarmalayıcısı)"]
+    S["Services<br/>(FirebaseAuth, yerel bildirim)"]
     F[("Firebase<br/>Auth + Firestore")]
+    N[("Android<br/>bildirimleri")]
     M["Models<br/>(değişmez veri sınıfları)"]
 
     V -->|"dinler / çağırır"| VM
     VM --> R
     R --> S
     S --> F
+    S --> N
     R -->|"Firestore"| F
     VM -.-> M
     R -.-> M
@@ -104,7 +106,8 @@ stateDiagram-v2
 | signedOut          | LoginScreen / RegisterScreen   |
 | profileUnavailable | ProfileUnavailableScreen       |
 | needsRole          | RoleSelectionScreen            |
-| ready              | HomePlaceholderScreen (geçici) |
+| ready (hasta)      | PatientShell (Bugün / İlaçlarım / İstatistik) |
+| ready (bakıcı)     | HomePlaceholderScreen (2. tura kadar) |
 
 ## 4. Firestore veri modeli
 
@@ -142,4 +145,61 @@ erDiagram
         string status
         timestamp actedAt
     }
+```
+
+## 5. Hasta ekranları ve ViewModel'ler
+
+```mermaid
+flowchart LR
+    PS["PatientShell"] --> T["TodayScreen"]
+    PS --> ML["MedicationListScreen"]
+    PS --> ST["StatsScreen"]
+    PS --> RS["ReminderScheduler"]
+    ML --> SC["ScanScreen"]
+    ML --> MF["MedicationFormScreen"]
+    ML --> SF["ScheduleFormScreen"]
+
+    T --> TVM["TodayViewModel"]
+    ML --> MLVM["MedicationListViewModel"]
+    ST --> SVM["StatsViewModel"]
+    SC --> SCVM["ScanViewModel"]
+    MF --> MFVM["MedicationFormViewModel"]
+    SF --> SFVM["ScheduleFormViewModel"]
+
+    TVM --> DC["DoseCalculator"]
+    SVM --> DC
+    RS --> RP["ReminderPlanner"]
+    RS --> NS["NotificationService"]
+    SCVM --> GP["Gs1Parser"]
+```
+
+## 6. Doz durumu
+
+```mermaid
+stateDiagram-v2
+    [*] --> pending : plan zamanı geldi (türetilir)
+    pending --> taken : "aldım" (kaydedilir)
+    pending --> skipped : "atla" (kaydedilir)
+    pending --> missed : 2 saat geçti, kayıt yok (türetilir)
+    missed --> taken : sonradan "aldım"
+    missed --> skipped : sonradan "atla"
+    taken --> [*]
+    skipped --> [*]
+```
+
+## 7. Hatırlatma akışı
+
+```mermaid
+sequenceDiagram
+    participant R as Repositories (Firestore akışları)
+    participant S as ReminderScheduler
+    participant P as ReminderPlanner
+    participant N as LocalNotificationService
+
+    R->>S: plan / ilaç / bugünün kayıtları değişti
+    S->>P: plan(7 gün, bekleyen dozlar)
+    P-->>S: List<Reminder>
+    S->>N: replaceAll(reminders)
+    N->>N: cancelAll + zonedSchedule (UTC)
+    Note over S,N: Çıkışta cancelAll; alınan/atlanan doz için bildirim kalmaz
 ```

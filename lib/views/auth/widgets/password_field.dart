@@ -16,7 +16,7 @@
 // -----------------------------------------------------------------------------
 
 import 'package:flutter/material.dart';
-import 'package:smartdose/l10n/app_localizations.dart';
+import '../../../l10n/app_localizations.dart';
 
 /// Şifre girişi için göster/gizle düğmeli metin alanı.
 class PasswordField extends StatefulWidget {

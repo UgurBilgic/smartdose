@@ -124,7 +124,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get homeCaregiverPlaceholder =>
-      'Hastalarının dozları burada görünecek.';
+      'Hastanı davet koduyla bağlayıp dozlarını izleme özelliği yakında eklenecek.';
 
   @override
   String get scanTitle => 'Karekodu tara';

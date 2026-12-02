@@ -126,8 +126,13 @@ void main() {
     await pumpScreen(tester, UserRole.caregiver);
 
     expect(find.text('Merhaba, Ayşe'), findsOneWidget);
-    expect(find.text('Hastalarının dozları burada görünecek.'),
-        findsOneWidget);
+    expect(
+      find.text(
+        'Hastanı davet koduyla bağlayıp dozlarını izleme özelliği yakında '
+        'eklenecek.',
+      ),
+      findsOneWidget,
+    );
   });
 
   testWidgets('çıkış düğmesi oturumu kapatır', (tester) async {

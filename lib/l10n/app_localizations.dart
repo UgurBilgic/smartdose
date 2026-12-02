@@ -307,7 +307,7 @@ abstract class AppLocalizations {
   /// Bakıcı ana ekranı geçici olarak boşken gösterilen açıklama.
   ///
   /// In tr, this message translates to:
-  /// **'Hastalarının dozları burada görünecek.'**
+  /// **'Hastanı davet koduyla bağlayıp dozlarını izleme özelliği yakında eklenecek.'**
   String get homeCaregiverPlaceholder;
 
   /// Karekod tarama ekranının başlığı.

@@ -58,7 +58,7 @@ class MedicationListScreen extends StatefulWidget {
   /// İlaçların okunduğu ve yazıldığı repository.
   final MedicationRepository repository;
 
-  /// Doz planlarının yazıldığı repository.
+  /// Doz planlarının yazıldığı (ve ilaç silinince silindiği) repository.
   final ScheduleRepository scheduleRepository;
 
   /// İlaçların sahibi olan kullanıcının kimliği.
@@ -84,6 +84,7 @@ class _MedicationListScreenState extends State<MedicationListScreen> {
     super.initState();
     _viewModel = MedicationListViewModel(
       repository: widget.repository,
+      scheduleRepository: widget.scheduleRepository,
       uid: widget.uid,
     );
   }

@@ -1,7 +1,7 @@
 // test/viewmodels/medication_list_viewmodel_test.dart
 //
 // MedicationListViewModel testleri: yükleme, liste güncellemesi, akış hatası,
-// yeniden deneme, silme ve silme hatası, dispose.
+// yeniden deneme, silme (planlarla birlikte) ve silme hatası, dispose.
 
 import 'dart:async';
 
@@ -10,6 +10,8 @@ import 'package:smartdose/models/enums/medication_source.dart';
 import 'package:smartdose/models/medication.dart';
 import 'package:smartdose/repositories/medication_repository.dart';
 import 'package:smartdose/viewmodels/medication_list_viewmodel.dart';
+
+import '../helpers/fake_repositories.dart';
 
 /// Elle yazılmış sahte ilaç repository'si. Her watchAll çağrısı yeni bir
 /// akış açar; testler akışa [controllers] üzerinden veri verir.
@@ -62,12 +64,18 @@ Medication _medication(String id, String name) => Medication(
 
 void main() {
   late _FakeMedicationRepository repository;
+  late FakeScheduleRepository schedules;
   late MedicationListViewModel viewModel;
   late int notifications;
 
   setUp(() {
     repository = _FakeMedicationRepository();
-    viewModel = MedicationListViewModel(repository: repository, uid: 'uid-1');
+    schedules = FakeScheduleRepository();
+    viewModel = MedicationListViewModel(
+      repository: repository,
+      scheduleRepository: schedules,
+      uid: 'uid-1',
+    );
     notifications = 0;
     viewModel.addListener(() => notifications++);
   });
@@ -149,10 +157,11 @@ void main() {
     expect(viewModel.medications, isEmpty);
   });
 
-  test('delete repository\'yi çağırır', () async {
+  test('delete ilacı ve ilaca bağlı planları siler', () async {
     await viewModel.delete('a');
 
     expect(repository.deleted, ['a']);
+    expect(schedules.deletedForMedication, ['a']);
     expect(viewModel.deleteFailed, isFalse);
   });
 
@@ -162,16 +171,30 @@ void main() {
 
     await viewModel.delete('a');
     expect(viewModel.deleteFailed, isTrue);
+    // İlaç silinemediyse planlara dokunulmaz.
+    expect(schedules.deletedForMedication, isEmpty);
 
     viewModel.clearDeleteFailure();
+    expect(viewModel.deleteFailed, isFalse);
+  });
+
+  test('plan silme hatası ilaç silmeyi başarısız saymaz', () async {
+    schedules.deleteForMedicationFailure = Exception('planlar silinemedi');
+
+    await viewModel.delete('a');
+
+    expect(repository.deleted, ['a']);
     expect(viewModel.deleteFailed, isFalse);
   });
 
   test('dispose akış dinlemesini bırakır', () async {
     // setUp'taki ViewModel tearDown'da dispose edilir; burada ayrı bir tane
     // kurulur ki aynı nesne iki kez dispose edilmesin.
-    final other =
-        MedicationListViewModel(repository: repository, uid: 'uid-1');
+    final other = MedicationListViewModel(
+      repository: repository,
+      scheduleRepository: schedules,
+      uid: 'uid-1',
+    );
     expect(repository.current.hasListener, isTrue);
 
     other.dispose();

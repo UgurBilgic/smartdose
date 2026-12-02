@@ -14,6 +14,12 @@ class FakeScheduleRepository implements ScheduleRepository {
   /// Kaydedilen planlar.
   final List<Schedule> saved = [];
 
+  /// deleteForMedication ile planları silinen ilaç kimlikleri.
+  final List<String> deletedForMedication = [];
+
+  /// Doluysa deleteForMedication bu hatayı fırlatır.
+  Exception? deleteForMedicationFailure;
+
   @override
   String newId(String uid) => 's-${saved.length + 1}';
 
@@ -30,7 +36,11 @@ class FakeScheduleRepository implements ScheduleRepository {
   Future<void> delete(String uid, String scheduleId) async {}
 
   @override
-  Future<void> deleteForMedication(String uid, String medicationId) async {}
+  Future<void> deleteForMedication(String uid, String medicationId) async {
+    final failure = deleteForMedicationFailure;
+    if (failure != null) throw failure;
+    deletedForMedication.add(medicationId);
+  }
 }
 
 /// Hep boş liste yayan sahte doz kaydı repository'si.

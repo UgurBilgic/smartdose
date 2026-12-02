@@ -150,7 +150,7 @@ void main() {
     await openForm(tester);
 
     await tester.enterText(find.byType(TextFormField).at(0), 'Aspirin');
-    await tester.tap(find.text('Son kullanma tarihi'));
+    await tester.tap(find.byIcon(Icons.calendar_today_outlined));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Tamam'));
     await tester.pumpAndSettle();
