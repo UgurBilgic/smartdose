@@ -478,11 +478,233 @@ abstract class AppLocalizations {
   /// **'İstatistik'**
   String get statistics;
 
-  /// İstatistik ekranı geçici olarak boşken gösterilen açıklama.
+  /// Değerlendirilecek doz yokken istatistik ekranında gösterilen başlık.
   ///
   /// In tr, this message translates to:
   /// **'Haftalık uyum istatistiğin burada görünecek.'**
   String get statisticsPlaceholder;
+
+  /// Değerlendirilecek doz yokken istatistik ekranındaki yönlendirme.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir ilaca doz planı ekleyip dozlarını işaretlemeye başla.'**
+  String get statsNoDataHint;
+
+  /// İstatistik verisi okunamadığında gösterilen açıklama.
+  ///
+  /// In tr, this message translates to:
+  /// **'İstatistiğin yüklenemedi. Bağlantını kontrol edip tekrar dene.'**
+  String get statsLoadFailed;
+
+  /// Son 7 günün uyum yüzdesini gösteren kartın başlığı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Haftalık uyum'**
+  String get statsWeeklyAdherence;
+
+  /// Uyum yüzdesi, örneğin %85.
+  ///
+  /// In tr, this message translates to:
+  /// **'%{percent}'**
+  String statsAdherencePercent(int percent);
+
+  /// Gün gün uyum listesinin başlığı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Son 7 gün'**
+  String get statsLast7Days;
+
+  /// Bugün ekranının üstündeki ilerleme özeti.
+  ///
+  /// In tr, this message translates to:
+  /// **'{taken}/{total} doz alındı'**
+  String todayProgress(int taken, int total);
+
+  /// Günün dozu olmadığında gösterilen başlık.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün için planlanmış dozun yok.'**
+  String get todayEmpty;
+
+  /// Günün dozu olmadığında gösterilen yönlendirme.
+  ///
+  /// In tr, this message translates to:
+  /// **'İlaçlarım sekmesinden bir ilaca doz planı ekleyebilirsin.'**
+  String get todayEmptyHint;
+
+  /// Günün dozları okunamadığında gösterilen açıklama.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dozların yüklenemedi. Bağlantını kontrol edip tekrar dene.'**
+  String get todayLoadFailed;
+
+  /// Aldım ya da atla kaydı başarısız olduğunda gösterilen hata.
+  ///
+  /// In tr, this message translates to:
+  /// **'İşlem kaydedilemedi. Tekrar dene.'**
+  String get doseActionFailed;
+
+  /// İlaç kartındaki doz planı ekleme düğmesinin ipucu ve ekran okuyucu etiketi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Doz planı ekle'**
+  String get addSchedule;
+
+  /// Doz planı ekranının başlığı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Doz planı'**
+  String get scheduleFormTitle;
+
+  /// Doz saatleri bölümünün başlığı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Doz saatleri'**
+  String get scheduleTimesLabel;
+
+  /// Yeni doz saati ekleyen butonun yazısı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Saat ekle'**
+  String get addTime;
+
+  /// Doz saatini kaldıran düğmenin ipucu ve ekran okuyucu etiketi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Saati kaldır'**
+  String get removeTime;
+
+  /// Hafta günleri bölümünün başlığı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Günler'**
+  String get scheduleDaysLabel;
+
+  /// Pazartesinin kısa adı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Pzt'**
+  String get weekdayShortMon;
+
+  /// Salının kısa adı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sal'**
+  String get weekdayShortTue;
+
+  /// Çarşambanın kısa adı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çar'**
+  String get weekdayShortWed;
+
+  /// Perşembenin kısa adı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Per'**
+  String get weekdayShortThu;
+
+  /// Cumanın kısa adı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cum'**
+  String get weekdayShortFri;
+
+  /// Cumartesinin kısa adı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cmt'**
+  String get weekdayShortSat;
+
+  /// Pazarın kısa adı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Paz'**
+  String get weekdayShortSun;
+
+  /// Plan başlangıç tarihi alanının etiketi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başlangıç tarihi'**
+  String get scheduleStartDateLabel;
+
+  /// Plan bitiş tarihi alanının etiketi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bitiş tarihi (isteğe bağlı)'**
+  String get scheduleEndDateLabel;
+
+  /// Bitiş tarihini kaldıran düğmenin ipucu ve ekran okuyucu etiketi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bitiş tarihini temizle'**
+  String get clearEndDate;
+
+  /// Doz notu alanının etiketi, örneğin tok karnına.
+  ///
+  /// In tr, this message translates to:
+  /// **'Doz notu (isteğe bağlı)'**
+  String get doseNoteLabel;
+
+  /// Doz planı formunu kaydeden butonun yazısı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Planı kaydet'**
+  String get saveSchedule;
+
+  /// Plan kaydı başarısız olduğunda gösterilen hata.
+  ///
+  /// In tr, this message translates to:
+  /// **'Plan kaydedilemedi. Tekrar dene.'**
+  String get scheduleSaveFailed;
+
+  /// Hiç doz saati eklenmediğinde gösterilen hata.
+  ///
+  /// In tr, this message translates to:
+  /// **'En az bir doz saati ekle.'**
+  String get scheduleTimesRequired;
+
+  /// Aynı doz saati ikinci kez eklenmek istendiğinde gösterilen uyarı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu saat zaten ekli.'**
+  String get scheduleTimeDuplicate;
+
+  /// Hiç gün seçilmediğinde gösterilen hata.
+  ///
+  /// In tr, this message translates to:
+  /// **'En az bir gün seç.'**
+  String get scheduleDaysRequired;
+
+  /// Bitiş tarihi başlangıçtan önce seçildiğinde gösterilen hata.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bitiş tarihi başlangıç tarihinden önce olamaz.'**
+  String get scheduleEndBeforeStart;
+
+  /// Android bildirim kanalının adı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Doz hatırlatmaları'**
+  String get notificationChannelName;
+
+  /// Android bildirim kanalının açıklaması.
+  ///
+  /// In tr, this message translates to:
+  /// **'İlaç dozu zamanı geldiğinde hatırlatır.'**
+  String get notificationChannelDescription;
+
+  /// Doz hatırlatma bildiriminin başlığı.
+  ///
+  /// In tr, this message translates to:
+  /// **'İlaç zamanı'**
+  String get notificationTitle;
+
+  /// Doz hatırlatma bildiriminin metni.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} dozunu alma zamanı.'**
+  String notificationBody(String name);
 
   /// Zorunlu bir form alanı boş bırakıldığında gösterilen hata.
   ///

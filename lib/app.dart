@@ -4,9 +4,9 @@
 //
 // MaterialApp burada yapılandırılır: tema (açık/koyu), tema modu,
 // yerelleştirme (Türkçe) ve ilk ekran (AuthGate). AuthViewModel ve
-// MedicationRepository burada Provider ile sağlanır; repository'ler dışarıdan
-// verilir, böylece gerçek uygulama Firebase'li uygulamaları, testler ise
-// fake'leri takabilir.
+// repository'ler burada Provider ile sağlanır; repository'ler ve bildirim
+// servisi dışarıdan verilir, böylece gerçek uygulama Firebase'li ve yerel
+// bildirimli uygulamaları, testler ise fake'leri takabilir.
 
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -14,8 +14,11 @@ import 'package:provider/provider.dart';
 import 'core/theme/app_theme.dart';
 import 'l10n/app_localizations.dart';
 import 'repositories/auth_repository.dart';
+import 'repositories/dose_log_repository.dart';
 import 'repositories/medication_repository.dart';
+import 'repositories/schedule_repository.dart';
 import 'repositories/user_repository.dart';
+import 'services/notification_service.dart';
 import 'viewmodels/auth_viewmodel.dart';
 import 'views/auth/auth_gate.dart';
 
@@ -26,6 +29,9 @@ class SmartDoseApp extends StatelessWidget {
     required this.authRepository,
     required this.userRepository,
     required this.medicationRepository,
+    required this.scheduleRepository,
+    required this.doseLogRepository,
+    this.notificationService,
   });
 
   /// Kayıt, giriş ve çıkış işlemleri için kullanılacak repository.
@@ -37,11 +43,22 @@ class SmartDoseApp extends StatelessWidget {
   /// İlaç kayıtları için kullanılacak repository.
   final MedicationRepository medicationRepository;
 
+  /// Doz planları için kullanılacak repository.
+  final ScheduleRepository scheduleRepository;
+
+  /// Doz kayıtları için kullanılacak repository.
+  final DoseLogRepository doseLogRepository;
+
+  /// Doz hatırlatma bildirimleri; null ise bildirim planlanmaz.
+  final NotificationService? notificationService;
+
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
         Provider<MedicationRepository>.value(value: medicationRepository),
+        Provider<ScheduleRepository>.value(value: scheduleRepository),
+        Provider<DoseLogRepository>.value(value: doseLogRepository),
         ChangeNotifierProvider<AuthViewModel>(
           // Oturum olaylarını uygulama açılır açılmaz dinlemeye başlasın.
           lazy: false,
@@ -70,7 +87,7 @@ class SmartDoseApp extends StatelessWidget {
         supportedLocales: AppLocalizations.supportedLocales,
 
         // Kök ekranı oturum durumuna göre AuthGate seçer.
-        home: const AuthGate(),
+        home: AuthGate(notificationService: notificationService),
       ),
     );
   }

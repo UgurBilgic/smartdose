@@ -18,6 +18,9 @@ import 'package:smartdose/repositories/user_repository.dart';
 import 'package:smartdose/views/auth/login_screen.dart';
 import 'package:smartdose/views/common/splash_screen.dart';
 import 'package:smartdose/views/home/patient_shell.dart';
+import 'package:smartdose/views/today/today_screen.dart';
+
+import 'helpers/fake_repositories.dart';
 
 /// Elle yazılmış sahte kimlik doğrulama repository'si.
 class _FakeAuthRepository implements AuthRepository {
@@ -109,6 +112,8 @@ void main() {
         authRepository: authRepository,
         userRepository: userRepository,
         medicationRepository: _FakeMedicationRepository(),
+        scheduleRepository: FakeScheduleRepository(),
+        doseLogRepository: FakeDoseLogRepository(),
       ),
     );
   }
@@ -146,6 +151,6 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(PatientShell), findsOneWidget);
-    expect(find.text('Merhaba, Ayşe'), findsOneWidget);
+    expect(find.byType(TodayScreen), findsOneWidget);
   });
 }

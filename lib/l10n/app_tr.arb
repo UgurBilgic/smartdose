@@ -341,7 +341,214 @@
 
   "statisticsPlaceholder": "Haftalık uyum istatistiğin burada görünecek.",
   "@statisticsPlaceholder": {
-    "description": "İstatistik ekranı geçici olarak boşken gösterilen açıklama."
+    "description": "Değerlendirilecek doz yokken istatistik ekranında gösterilen başlık."
+  },
+
+  "statsNoDataHint": "Bir ilaca doz planı ekleyip dozlarını işaretlemeye başla.",
+  "@statsNoDataHint": {
+    "description": "Değerlendirilecek doz yokken istatistik ekranındaki yönlendirme."
+  },
+
+  "statsLoadFailed": "İstatistiğin yüklenemedi. Bağlantını kontrol edip tekrar dene.",
+  "@statsLoadFailed": {
+    "description": "İstatistik verisi okunamadığında gösterilen açıklama."
+  },
+
+  "statsWeeklyAdherence": "Haftalık uyum",
+  "@statsWeeklyAdherence": {
+    "description": "Son 7 günün uyum yüzdesini gösteren kartın başlığı."
+  },
+
+  "statsAdherencePercent": "%{percent}",
+  "@statsAdherencePercent": {
+    "description": "Uyum yüzdesi, örneğin %85.",
+    "placeholders": {
+      "percent": {
+        "type": "int",
+        "example": "85"
+      }
+    }
+  },
+
+  "statsLast7Days": "Son 7 gün",
+  "@statsLast7Days": {
+    "description": "Gün gün uyum listesinin başlığı."
+  },
+
+  "todayProgress": "{taken}/{total} doz alındı",
+  "@todayProgress": {
+    "description": "Bugün ekranının üstündeki ilerleme özeti.",
+    "placeholders": {
+      "taken": {
+        "type": "int",
+        "example": "1"
+      },
+      "total": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+
+  "todayEmpty": "Bugün için planlanmış dozun yok.",
+  "@todayEmpty": {
+    "description": "Günün dozu olmadığında gösterilen başlık."
+  },
+
+  "todayEmptyHint": "İlaçlarım sekmesinden bir ilaca doz planı ekleyebilirsin.",
+  "@todayEmptyHint": {
+    "description": "Günün dozu olmadığında gösterilen yönlendirme."
+  },
+
+  "todayLoadFailed": "Dozların yüklenemedi. Bağlantını kontrol edip tekrar dene.",
+  "@todayLoadFailed": {
+    "description": "Günün dozları okunamadığında gösterilen açıklama."
+  },
+
+  "doseActionFailed": "İşlem kaydedilemedi. Tekrar dene.",
+  "@doseActionFailed": {
+    "description": "Aldım ya da atla kaydı başarısız olduğunda gösterilen hata."
+  },
+
+  "addSchedule": "Doz planı ekle",
+  "@addSchedule": {
+    "description": "İlaç kartındaki doz planı ekleme düğmesinin ipucu ve ekran okuyucu etiketi."
+  },
+
+  "scheduleFormTitle": "Doz planı",
+  "@scheduleFormTitle": {
+    "description": "Doz planı ekranının başlığı."
+  },
+
+  "scheduleTimesLabel": "Doz saatleri",
+  "@scheduleTimesLabel": {
+    "description": "Doz saatleri bölümünün başlığı."
+  },
+
+  "addTime": "Saat ekle",
+  "@addTime": {
+    "description": "Yeni doz saati ekleyen butonun yazısı."
+  },
+
+  "removeTime": "Saati kaldır",
+  "@removeTime": {
+    "description": "Doz saatini kaldıran düğmenin ipucu ve ekran okuyucu etiketi."
+  },
+
+  "scheduleDaysLabel": "Günler",
+  "@scheduleDaysLabel": {
+    "description": "Hafta günleri bölümünün başlığı."
+  },
+
+  "weekdayShortMon": "Pzt",
+  "@weekdayShortMon": {
+    "description": "Pazartesinin kısa adı."
+  },
+
+  "weekdayShortTue": "Sal",
+  "@weekdayShortTue": {
+    "description": "Salının kısa adı."
+  },
+
+  "weekdayShortWed": "Çar",
+  "@weekdayShortWed": {
+    "description": "Çarşambanın kısa adı."
+  },
+
+  "weekdayShortThu": "Per",
+  "@weekdayShortThu": {
+    "description": "Perşembenin kısa adı."
+  },
+
+  "weekdayShortFri": "Cum",
+  "@weekdayShortFri": {
+    "description": "Cumanın kısa adı."
+  },
+
+  "weekdayShortSat": "Cmt",
+  "@weekdayShortSat": {
+    "description": "Cumartesinin kısa adı."
+  },
+
+  "weekdayShortSun": "Paz",
+  "@weekdayShortSun": {
+    "description": "Pazarın kısa adı."
+  },
+
+  "scheduleStartDateLabel": "Başlangıç tarihi",
+  "@scheduleStartDateLabel": {
+    "description": "Plan başlangıç tarihi alanının etiketi."
+  },
+
+  "scheduleEndDateLabel": "Bitiş tarihi (isteğe bağlı)",
+  "@scheduleEndDateLabel": {
+    "description": "Plan bitiş tarihi alanının etiketi."
+  },
+
+  "clearEndDate": "Bitiş tarihini temizle",
+  "@clearEndDate": {
+    "description": "Bitiş tarihini kaldıran düğmenin ipucu ve ekran okuyucu etiketi."
+  },
+
+  "doseNoteLabel": "Doz notu (isteğe bağlı)",
+  "@doseNoteLabel": {
+    "description": "Doz notu alanının etiketi, örneğin tok karnına."
+  },
+
+  "saveSchedule": "Planı kaydet",
+  "@saveSchedule": {
+    "description": "Doz planı formunu kaydeden butonun yazısı."
+  },
+
+  "scheduleSaveFailed": "Plan kaydedilemedi. Tekrar dene.",
+  "@scheduleSaveFailed": {
+    "description": "Plan kaydı başarısız olduğunda gösterilen hata."
+  },
+
+  "scheduleTimesRequired": "En az bir doz saati ekle.",
+  "@scheduleTimesRequired": {
+    "description": "Hiç doz saati eklenmediğinde gösterilen hata."
+  },
+
+  "scheduleTimeDuplicate": "Bu saat zaten ekli.",
+  "@scheduleTimeDuplicate": {
+    "description": "Aynı doz saati ikinci kez eklenmek istendiğinde gösterilen uyarı."
+  },
+
+  "scheduleDaysRequired": "En az bir gün seç.",
+  "@scheduleDaysRequired": {
+    "description": "Hiç gün seçilmediğinde gösterilen hata."
+  },
+
+  "scheduleEndBeforeStart": "Bitiş tarihi başlangıç tarihinden önce olamaz.",
+  "@scheduleEndBeforeStart": {
+    "description": "Bitiş tarihi başlangıçtan önce seçildiğinde gösterilen hata."
+  },
+
+  "notificationChannelName": "Doz hatırlatmaları",
+  "@notificationChannelName": {
+    "description": "Android bildirim kanalının adı."
+  },
+
+  "notificationChannelDescription": "İlaç dozu zamanı geldiğinde hatırlatır.",
+  "@notificationChannelDescription": {
+    "description": "Android bildirim kanalının açıklaması."
+  },
+
+  "notificationTitle": "İlaç zamanı",
+  "@notificationTitle": {
+    "description": "Doz hatırlatma bildiriminin başlığı."
+  },
+
+  "notificationBody": "{name} dozunu alma zamanı.",
+  "@notificationBody": {
+    "description": "Doz hatırlatma bildiriminin metni.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Parol"
+      }
+    }
   },
 
   "validationRequired": "Bu alan boş bırakılamaz.",

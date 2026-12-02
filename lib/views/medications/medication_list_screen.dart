@@ -8,20 +8,24 @@
 // kalmışsa durum ikon, renk ve yazıyla belirtilir.
 //
 // Ekleme girişleri: "Karekodla ekle" (ScanScreen -> MedicationFormScreen) ve
-// çubuktaki "Elle ekle". Silme, onay penceresinden sonra yapılır. Gezinme bu
-// ekranın işidir (Navigator.push); kayıt başarılı olunca tarama ekranı da
-// kapanır.
+// çubuktaki "Elle ekle". Her ilaç kartında "Doz planı ekle" düğmesi
+// ScheduleFormScreen'i açar. Silme, onay penceresinden sonra yapılır.
+// Gezinme bu ekranın işidir (Navigator.push); kayıt başarılı olunca tarama
+// ekranı da kapanır.
 //
 // [scannerBuilder] ve [now] testlerde kamera ve saat yerine sahte değer
 // takmak içindir.
 
 import 'package:flutter/material.dart';
 
+import '../../core/utils/gs1_parser.dart';
 import '../../l10n/app_localizations.dart';
 import '../../models/medication.dart';
 import '../../repositories/medication_repository.dart';
+import '../../repositories/schedule_repository.dart';
 import '../../viewmodels/medication_list_viewmodel.dart';
 import '../scan/scan_screen.dart';
+import '../schedule/schedule_form_screen.dart';
 import 'medication_form_screen.dart';
 
 /// SKT'ye bu kadar gün ya da daha az kalan ilaç "yaklaşıyor" sayılır.
@@ -45,6 +49,7 @@ class MedicationListScreen extends StatefulWidget {
   const MedicationListScreen({
     super.key,
     required this.repository,
+    required this.scheduleRepository,
     required this.uid,
     this.scannerBuilder,
     this.now,
@@ -52,6 +57,9 @@ class MedicationListScreen extends StatefulWidget {
 
   /// İlaçların okunduğu ve yazıldığı repository.
   final MedicationRepository repository;
+
+  /// Doz planlarının yazıldığı repository.
+  final ScheduleRepository scheduleRepository;
 
   /// İlaçların sahibi olan kullanıcının kimliği.
   final String uid;
@@ -92,7 +100,7 @@ class _MedicationListScreenState extends State<MedicationListScreen> {
     Navigator.of(context).push<void>(
       MaterialPageRoute(
         builder: (scanContext) {
-          Future<void> onScanned(data) async {
+          Future<void> onScanned(Gs1Data data) async {
             final saved = await Navigator.of(scanContext).push<bool>(
               MaterialPageRoute(
                 builder: (_) => MedicationFormScreen(
@@ -124,6 +132,21 @@ class _MedicationListScreenState extends State<MedicationListScreen> {
         builder: (_) => MedicationFormScreen(
           repository: widget.repository,
           uid: widget.uid,
+          now: widget.now,
+        ),
+      ),
+    );
+  }
+
+  /// [medication] için doz planı formunu açar.
+  void _addSchedule(Medication medication) {
+    Navigator.of(context).push<bool>(
+      MaterialPageRoute(
+        builder: (_) => ScheduleFormScreen(
+          repository: widget.scheduleRepository,
+          uid: widget.uid,
+          medicationId: medication.id,
+          medicationName: medication.name,
           now: widget.now,
         ),
       ),
@@ -221,6 +244,7 @@ class _MedicationListScreenState extends State<MedicationListScreen> {
                     return _MedicationTile(
                       medication: medication,
                       status: _expiryStatusOf(medication.expiryDate, now),
+                      onAddSchedule: () => _addSchedule(medication),
                       onDelete: () => _confirmDelete(medication),
                     );
                   },
@@ -238,11 +262,13 @@ class _MedicationTile extends StatelessWidget {
   const _MedicationTile({
     required this.medication,
     required this.status,
+    required this.onAddSchedule,
     required this.onDelete,
   });
 
   final Medication medication;
   final _ExpiryStatus status;
+  final VoidCallback onAddSchedule;
   final VoidCallback onDelete;
 
   @override
@@ -270,10 +296,20 @@ class _MedicationTile extends StatelessWidget {
               ),
           ],
         ),
-        trailing: IconButton(
-          tooltip: l10n.deleteMedication,
-          icon: const Icon(Icons.delete_outline),
-          onPressed: onDelete,
+        trailing: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            IconButton(
+              tooltip: l10n.addSchedule,
+              icon: const Icon(Icons.alarm_add_outlined),
+              onPressed: onAddSchedule,
+            ),
+            IconButton(
+              tooltip: l10n.deleteMedication,
+              icon: const Icon(Icons.delete_outline),
+              onPressed: onDelete,
+            ),
+          ],
         ),
       ),
     );

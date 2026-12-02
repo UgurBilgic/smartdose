@@ -18,7 +18,9 @@ import 'package:smartdose/models/enums/user_role.dart';
 import 'package:smartdose/models/medication.dart';
 import 'package:smartdose/models/user_profile.dart';
 import 'package:smartdose/repositories/auth_repository.dart';
+import 'package:smartdose/repositories/dose_log_repository.dart';
 import 'package:smartdose/repositories/medication_repository.dart';
+import 'package:smartdose/repositories/schedule_repository.dart';
 import 'package:smartdose/repositories/user_repository.dart';
 import 'package:smartdose/viewmodels/auth_viewmodel.dart';
 import 'package:smartdose/views/auth/auth_gate.dart';
@@ -29,6 +31,9 @@ import 'package:smartdose/views/auth/role_selection_screen.dart';
 import 'package:smartdose/views/common/splash_screen.dart';
 import 'package:smartdose/views/home/home_placeholder_screen.dart';
 import 'package:smartdose/views/home/patient_shell.dart';
+import 'package:smartdose/views/today/today_screen.dart';
+
+import '../../helpers/fake_repositories.dart';
 
 /// Elle yazılmış sahte kimlik doğrulama repository'si. Oturum olaylarını
 /// testler [emit] ile üretir.
@@ -116,12 +121,10 @@ void main() {
 
   late _FakeAuthRepository authRepository;
   late _FakeUserRepository userRepository;
-  late _FakeMedicationRepository medicationRepository;
 
   setUp(() {
     authRepository = _FakeAuthRepository();
     userRepository = _FakeUserRepository();
-    medicationRepository = _FakeMedicationRepository();
   });
 
   tearDown(() {
@@ -160,7 +163,11 @@ void main() {
         supportedLocales: AppLocalizations.supportedLocales,
         home: MultiProvider(
           providers: [
-            Provider<MedicationRepository>.value(value: medicationRepository),
+            Provider<MedicationRepository>.value(
+              value: _FakeMedicationRepository(),
+            ),
+            Provider<ScheduleRepository>.value(value: FakeScheduleRepository()),
+            Provider<DoseLogRepository>.value(value: FakeDoseLogRepository()),
             ChangeNotifierProvider<AuthViewModel>.value(value: viewModel),
           ],
           child: const AuthGate(),
@@ -229,7 +236,7 @@ void main() {
     await emit(tester, user);
 
     expect(find.byType(PatientShell), findsOneWidget);
-    expect(find.byType(HomePlaceholderScreen), findsOneWidget);
+    expect(find.byType(TodayScreen), findsOneWidget);
   });
 
   testWidgets('rolü bakıcı olan kullanıcı için yer tutucu ana ekran açılır',

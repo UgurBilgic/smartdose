@@ -21,6 +21,8 @@ import 'package:smartdose/repositories/user_repository.dart';
 import 'package:smartdose/viewmodels/auth_viewmodel.dart';
 import 'package:smartdose/views/home/patient_shell.dart';
 
+import '../../helpers/fake_repositories.dart';
+
 /// Elle yazılmış sahte kimlik doğrulama repository'si.
 class _FakeAuthRepository implements AuthRepository {
   final StreamController<AuthUser?> _controller =
@@ -75,22 +77,30 @@ class _FakeUserRepository implements UserRepository {
   }
 }
 
-/// Elle yazılmış sahte ilaç repository'si. Her watchAll çağrısı yeni bir
-/// akış açar.
+/// Elle yazılmış sahte ilaç repository'si. Her dinleyici önce güncel listeyi,
+/// sonra sonraki değişiklikleri alır; [listenCount] dinleme sayısını tutar.
 class _FakeMedicationRepository implements MedicationRepository {
-  final List<StreamController<List<Medication>>> controllers = [];
+  final StreamController<List<Medication>> _controller =
+      StreamController<List<Medication>>.broadcast();
+  List<Medication> _items = const [];
 
-  /// Son açılan akışa liste yayar.
-  void emit(List<Medication> list) => controllers.last.add(list);
+  /// Toplam dinleme sayısı.
+  int listenCount = 0;
+
+  /// Listeyi değiştirip tüm dinleyicilere yayar.
+  void emit(List<Medication> list) {
+    _items = list;
+    _controller.add(list);
+  }
 
   @override
   String newId(String uid) => 'med-new';
 
   @override
-  Stream<List<Medication>> watchAll(String uid) {
-    final controller = StreamController<List<Medication>>();
-    controllers.add(controller);
-    return controller.stream;
+  Stream<List<Medication>> watchAll(String uid) async* {
+    listenCount++;
+    yield _items;
+    yield* _controller.stream;
   }
 
   @override
@@ -100,9 +110,7 @@ class _FakeMedicationRepository implements MedicationRepository {
   Future<void> delete(String uid, String medicationId) async {}
 
   void dispose() {
-    for (final controller in controllers) {
-      unawaited(controller.close());
-    }
+    unawaited(_controller.close());
   }
 }
 
@@ -150,13 +158,18 @@ void main() {
         home: ChangeNotifierProvider<AuthViewModel>.value(
           value: viewModel,
           child: PatientShell(
-            repository: medicationRepository,
+            medicationRepository: medicationRepository,
+            scheduleRepository: FakeScheduleRepository(),
+            doseLogRepository: FakeDoseLogRepository(),
             uid: 'uid-1',
             now: () => DateTime(2026, 10, 18, 9),
           ),
         ),
       ),
     );
+    // Akışların ilk verisi gelsin.
+    await tester.pump();
+    await tester.pump();
   }
 
   /// Alt gezinme çubuğundan [label] sekmesine geçer.
@@ -191,17 +204,16 @@ void main() {
       find.descendant(of: bar, matching: find.text('İstatistik')),
       findsOneWidget,
     );
-    expect(find.text('Merhaba, Ayşe'), findsOneWidget);
+    expect(find.text('Bugün için planlanmış dozun yok.'), findsOneWidget);
   });
 
   testWidgets('İlaçlarım sekmesi ilaç listesini gösterir', (tester) async {
     await pumpShell(tester);
-    medicationRepository.emit(const []);
 
     await tapTab(tester, 'İlaçlarım');
 
     expect(find.text('Henüz ilaç eklemedin.'), findsOneWidget);
-    expect(find.text('Merhaba, Ayşe'), findsNothing);
+    expect(find.text('Bugün için planlanmış dozun yok.'), findsNothing);
   });
 
   testWidgets('İstatistik sekmesi yer tutucuyu gösterir', (tester) async {
@@ -215,10 +227,11 @@ void main() {
     );
   });
 
-  testWidgets('sekme değiştirince liste korunur, akış yeniden açılmaz',
+  testWidgets('sekme değiştirince liste korunur, akışlar yeniden açılmaz',
       (tester) async {
     await pumpShell(tester);
     medicationRepository.emit([medication('a', 'Parol')]);
+    await tester.pump();
 
     await tapTab(tester, 'İlaçlarım');
     expect(find.text('Parol'), findsOneWidget);
@@ -228,13 +241,13 @@ void main() {
 
     await tapTab(tester, 'İlaçlarım');
     expect(find.text('Parol'), findsOneWidget);
-    expect(medicationRepository.controllers, hasLength(1));
+    // Bugün ve İlaçlarım sekmesi birer kez dinler.
+    expect(medicationRepository.listenCount, 2);
   });
 
   testWidgets('Bugün sekmesindeki çıkış düğmesi oturumu kapatır',
       (tester) async {
     await pumpShell(tester);
-    medicationRepository.emit(const []);
 
     await tester.tap(find.byTooltip('Çıkış yap'));
     await tester.pumpAndSettle();

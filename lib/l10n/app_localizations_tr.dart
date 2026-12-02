@@ -221,6 +221,129 @@ class AppLocalizationsTr extends AppLocalizations {
       'Haftalık uyum istatistiğin burada görünecek.';
 
   @override
+  String get statsNoDataHint =>
+      'Bir ilaca doz planı ekleyip dozlarını işaretlemeye başla.';
+
+  @override
+  String get statsLoadFailed =>
+      'İstatistiğin yüklenemedi. Bağlantını kontrol edip tekrar dene.';
+
+  @override
+  String get statsWeeklyAdherence => 'Haftalık uyum';
+
+  @override
+  String statsAdherencePercent(int percent) {
+    return '%$percent';
+  }
+
+  @override
+  String get statsLast7Days => 'Son 7 gün';
+
+  @override
+  String todayProgress(int taken, int total) {
+    return '$taken/$total doz alındı';
+  }
+
+  @override
+  String get todayEmpty => 'Bugün için planlanmış dozun yok.';
+
+  @override
+  String get todayEmptyHint =>
+      'İlaçlarım sekmesinden bir ilaca doz planı ekleyebilirsin.';
+
+  @override
+  String get todayLoadFailed =>
+      'Dozların yüklenemedi. Bağlantını kontrol edip tekrar dene.';
+
+  @override
+  String get doseActionFailed => 'İşlem kaydedilemedi. Tekrar dene.';
+
+  @override
+  String get addSchedule => 'Doz planı ekle';
+
+  @override
+  String get scheduleFormTitle => 'Doz planı';
+
+  @override
+  String get scheduleTimesLabel => 'Doz saatleri';
+
+  @override
+  String get addTime => 'Saat ekle';
+
+  @override
+  String get removeTime => 'Saati kaldır';
+
+  @override
+  String get scheduleDaysLabel => 'Günler';
+
+  @override
+  String get weekdayShortMon => 'Pzt';
+
+  @override
+  String get weekdayShortTue => 'Sal';
+
+  @override
+  String get weekdayShortWed => 'Çar';
+
+  @override
+  String get weekdayShortThu => 'Per';
+
+  @override
+  String get weekdayShortFri => 'Cum';
+
+  @override
+  String get weekdayShortSat => 'Cmt';
+
+  @override
+  String get weekdayShortSun => 'Paz';
+
+  @override
+  String get scheduleStartDateLabel => 'Başlangıç tarihi';
+
+  @override
+  String get scheduleEndDateLabel => 'Bitiş tarihi (isteğe bağlı)';
+
+  @override
+  String get clearEndDate => 'Bitiş tarihini temizle';
+
+  @override
+  String get doseNoteLabel => 'Doz notu (isteğe bağlı)';
+
+  @override
+  String get saveSchedule => 'Planı kaydet';
+
+  @override
+  String get scheduleSaveFailed => 'Plan kaydedilemedi. Tekrar dene.';
+
+  @override
+  String get scheduleTimesRequired => 'En az bir doz saati ekle.';
+
+  @override
+  String get scheduleTimeDuplicate => 'Bu saat zaten ekli.';
+
+  @override
+  String get scheduleDaysRequired => 'En az bir gün seç.';
+
+  @override
+  String get scheduleEndBeforeStart =>
+      'Bitiş tarihi başlangıç tarihinden önce olamaz.';
+
+  @override
+  String get notificationChannelName => 'Doz hatırlatmaları';
+
+  @override
+  String get notificationChannelDescription =>
+      'İlaç dozu zamanı geldiğinde hatırlatır.';
+
+  @override
+  String get notificationTitle => 'İlaç zamanı';
+
+  @override
+  String notificationBody(String name) {
+    return '$name dozunu alma zamanı.';
+  }
+
+  @override
   String get validationRequired => 'Bu alan boş bırakılamaz.';
 
   @override

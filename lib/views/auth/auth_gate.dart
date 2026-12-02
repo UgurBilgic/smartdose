@@ -14,15 +14,19 @@
 // (Navigator.push kullanılmaz). Oturum açılıp kapanınca bu durum kendiliğinden
 // sıfırlanır ve çıkıştan sonra her zaman giriş ekranı açılır.
 //
-// Hasta kabuğunun ihtiyaç duyduğu MedicationRepository, ağaçtaki Provider'dan
-// okunur (app.dart sağlar).
+// Hasta kabuğunun ihtiyaç duyduğu repository'ler ağaçtaki Provider'dan
+// okunur (app.dart sağlar). Bildirim servisi [notificationService] ile
+// verilir; null ise bildirim planlanmaz.
 
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../models/enums/user_role.dart';
 import '../../models/user_profile.dart';
+import '../../repositories/dose_log_repository.dart';
 import '../../repositories/medication_repository.dart';
+import '../../repositories/schedule_repository.dart';
+import '../../services/notification_service.dart';
 import '../../viewmodels/auth_viewmodel.dart';
 import '../common/splash_screen.dart';
 import '../home/home_placeholder_screen.dart';
@@ -32,9 +36,15 @@ import 'profile_unavailable_screen.dart';
 import 'register_screen.dart';
 import 'role_selection_screen.dart';
 
+/// Bugün sekmesinin zamanı yenileme aralığı (kaçırılan doz, gün değişimi).
+const Duration _todayRefreshInterval = Duration(minutes: 1);
+
 /// Oturum durumuna göre kök ekranı seçen widget.
 class AuthGate extends StatelessWidget {
-  const AuthGate({super.key});
+  const AuthGate({super.key, this.notificationService});
+
+  /// Doz hatırlatma bildirimleri; null ise bildirim planlanmaz.
+  final NotificationService? notificationService;
 
   @override
   Widget build(BuildContext context) {
@@ -47,14 +57,16 @@ class AuthGate extends StatelessWidget {
       AuthStatus.signedOut => const _SignedOutFlow(),
       AuthStatus.profileUnavailable => const ProfileUnavailableScreen(),
       AuthStatus.needsRole => const RoleSelectionScreen(),
-      AuthStatus.ready => const _ReadyHome(),
+      AuthStatus.ready => _ReadyHome(notificationService: notificationService),
     };
   }
 }
 
 /// Rolü seçilmiş kullanıcının ana ekranını rolüne göre seçer.
 class _ReadyHome extends StatelessWidget {
-  const _ReadyHome();
+  const _ReadyHome({this.notificationService});
+
+  final NotificationService? notificationService;
 
   @override
   Widget build(BuildContext context) {
@@ -65,8 +77,12 @@ class _ReadyHome extends StatelessWidget {
 
     if (profile != null && role == UserRole.patient) {
       return PatientShell(
-        repository: context.read<MedicationRepository>(),
+        medicationRepository: context.read<MedicationRepository>(),
+        scheduleRepository: context.read<ScheduleRepository>(),
+        doseLogRepository: context.read<DoseLogRepository>(),
         uid: profile.id,
+        notificationService: notificationService,
+        refreshInterval: _todayRefreshInterval,
       );
     }
     // Bakıcı ekranları 2. turda yazılacak; o zamana kadar yer tutucu.

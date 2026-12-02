@@ -1,8 +1,8 @@
 // test/views/medications/medication_list_screen_test.dart
 //
 // MedicationListScreen widget testleri: yükleme ve boş durum, SKT durumları,
-// hata ve yeniden deneme, silme (onay, vazgeç, hata), elle ekleme ve
-// karekodla ekleme akışları.
+// hata ve yeniden deneme, silme (onay, vazgeç, hata), elle ekleme, karekodla
+// ekleme ve doz planı ekleme akışları.
 
 import 'dart:async';
 
@@ -14,6 +14,8 @@ import 'package:smartdose/models/enums/medication_source.dart';
 import 'package:smartdose/models/medication.dart';
 import 'package:smartdose/repositories/medication_repository.dart';
 import 'package:smartdose/views/medications/medication_list_screen.dart';
+
+import '../../helpers/fake_repositories.dart';
 
 /// Elle yazılmış sahte ilaç repository'si. Her watchAll çağrısı yeni bir
 /// akış açar; kaydedilen ilaç listeye eklenip akıştan yayılır.
@@ -81,9 +83,13 @@ void main() {
   final now = DateTime(2026, 10, 18, 9);
 
   late _FakeMedicationRepository repository;
+  late FakeScheduleRepository scheduleRepository;
   late ValueChanged<String> emitCode;
 
-  setUp(() => repository = _FakeMedicationRepository());
+  setUp(() {
+    repository = _FakeMedicationRepository();
+    scheduleRepository = FakeScheduleRepository();
+  });
   tearDown(() => repository.dispose());
 
   /// Ekranı sahte kamera ve sabit saatle basar.
@@ -100,6 +106,7 @@ void main() {
         supportedLocales: AppLocalizations.supportedLocales,
         home: MedicationListScreen(
           repository: repository,
+          scheduleRepository: scheduleRepository,
           uid: 'uid-1',
           now: () => now,
           scannerBuilder: (context, onCode, onError) {
@@ -246,5 +253,27 @@ void main() {
     expect(find.text('Karekodu çerçevenin içine getir.'), findsNothing);
     expect(repository.saved.single.gtin, gtin);
     expect(find.text('Parol'), findsOneWidget);
+  });
+
+  testWidgets('doz planı ekle: form açılır, plan ilaç kimliğiyle kaydedilir',
+      (tester) async {
+    await pumpScreen(tester);
+    repository.emit([_medication('a', 'Parol', DateTime(2027, 3, 31))]);
+    await tester.pump();
+
+    await tester.tap(find.byTooltip('Doz planı ekle'));
+    await tester.pumpAndSettle();
+    expect(find.text('Doz planı'), findsOneWidget);
+
+    await tester.tap(find.text('Saat ekle'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Tamam'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byType(FilledButton));
+    await tester.pumpAndSettle();
+
+    expect(scheduleRepository.saved.single.medicationId, 'a');
+    expect(scheduleRepository.saved.single.times, ['08:00']);
+    expect(find.text('Doz planı'), findsNothing);
   });
 }
