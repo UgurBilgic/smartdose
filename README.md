@@ -35,6 +35,18 @@ bağlantısını yazar. Güvenlik kuralları bağlantıyı yalnızca geçerli bi
 kabul eder ve bakıcıya hastanın ilaç, plan ve doz kayıtları için **yalnızca
 okuma** izni verir.
 
+## Karekoddan ilaç adı
+
+ITS karekodu ilaç adını taşımaz. GTIN'in başındaki 0 atılınca kutudaki 13
+haneli barkod elde edilir; ad ve etken madde, TİTCK'nın "Ruhsatlı Beşeri
+Tıbbi Ürünler Listesi"nden üretilen ve uygulamayla gelen katalogda aranır
+(`assets/data/drug_catalog.json`, 27.11.2026 listesi, 23.105 ürün).
+Katalogu güncellemek için yeni listeyi indirip:
+
+```bash
+python tools/build_drug_catalog.py <liste.xlsx> --date YYYY-MM-DD
+```
+
 ## İlaç etkileşimleri
 
 RxNav'ın (NLM) etkileşim API'si 2 Ocak 2024'te kapatıldığı için uygulamayla

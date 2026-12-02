@@ -25,6 +25,7 @@ import '../../models/enums/user_role.dart';
 import '../../models/user_profile.dart';
 import '../../repositories/care_link_repository.dart';
 import '../../repositories/dose_log_repository.dart';
+import '../../repositories/drug_catalog_repository.dart';
 import '../../repositories/medication_repository.dart';
 import '../../repositories/schedule_repository.dart';
 import '../../services/notification_service.dart';
@@ -84,6 +85,7 @@ class _ReadyHome extends StatelessWidget {
           scheduleRepository: context.read<ScheduleRepository>(),
           doseLogRepository: context.read<DoseLogRepository>(),
           careLinkRepository: context.read<CareLinkRepository>(),
+          drugCatalog: context.read<DrugCatalogRepository>(),
           uid: profile.id,
           patientName: profile.displayName,
           notificationService: notificationService,

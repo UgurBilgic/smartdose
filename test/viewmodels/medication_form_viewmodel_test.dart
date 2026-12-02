@@ -7,10 +7,14 @@ import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:smartdose/core/utils/gs1_parser.dart';
+import 'package:smartdose/models/drug_info.dart';
 import 'package:smartdose/models/enums/medication_source.dart';
 import 'package:smartdose/models/medication.dart';
+import 'package:smartdose/repositories/drug_catalog_repository.dart';
 import 'package:smartdose/repositories/medication_repository.dart';
 import 'package:smartdose/viewmodels/medication_form_viewmodel.dart';
+
+import '../helpers/fake_repositories.dart';
 
 /// Elle yazılmış sahte ilaç repository'si.
 class _FakeMedicationRepository implements MedicationRepository {
@@ -58,11 +62,15 @@ void main() {
 
   setUp(() => repository = _FakeMedicationRepository());
 
-  MedicationFormViewModel createViewModel({Gs1Data? scan}) {
+  MedicationFormViewModel createViewModel({
+    Gs1Data? scan,
+    DrugCatalogRepository? catalog,
+  }) {
     final viewModel = MedicationFormViewModel(
       repository: repository,
       uid: 'uid-1',
       scanData: scan,
+      catalog: catalog,
       now: () => now,
     );
     addTearDown(viewModel.dispose);
@@ -168,5 +176,38 @@ void main() {
     await viewModel.save(name: 'Aspirin', expiryDate: DateTime(2028, 1, 15));
 
     expect(repository.saved, hasLength(1));
+  });
+
+  test('katalogda bulunan ilaç bilgisi catalogInfo\'ya yazılır', () async {
+    final catalog = FakeDrugCatalogRepository()
+      ..items[gtin] = const DrugInfo(name: 'PAROL', activeIngredient: 'PARASETAMOL');
+    final viewModel = createViewModel(scan: scanData, catalog: catalog);
+
+    await viewModel.lookUpScannedDrug();
+
+    expect(viewModel.catalogChecked, isTrue);
+    expect(viewModel.catalogInfo,
+        const DrugInfo(name: 'PAROL', activeIngredient: 'PARASETAMOL'));
+  });
+
+  test('karekod ya da katalog yoksa arama yapılmaz', () async {
+    final manual = createViewModel(catalog: FakeDrugCatalogRepository());
+    final noCatalog = createViewModel(scan: scanData);
+
+    await manual.lookUpScannedDrug();
+    await noCatalog.lookUpScannedDrug();
+
+    expect(manual.catalogChecked, isFalse);
+    expect(noCatalog.catalogChecked, isFalse);
+  });
+
+  test('arama hatası bulunamadı sayılır', () async {
+    final catalog = FakeDrugCatalogRepository()..failure = Exception('okunamadı');
+    final viewModel = createViewModel(scan: scanData, catalog: catalog);
+
+    await viewModel.lookUpScannedDrug();
+
+    expect(viewModel.catalogChecked, isTrue);
+    expect(viewModel.catalogInfo, isNull);
   });
 }

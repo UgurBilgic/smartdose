@@ -8,12 +8,18 @@
 // form katmanının işidir. Son kullanma tarihi gün olarak saklanır (saat
 // bilgisi atılır). Başarılı kayıttan sonra ya da kayıt sürerken gelen ikinci
 // çağrı yok sayılır, böylece aynı ilaç iki kez yazılmaz.
+//
+// Karekod ilaç adını taşımaz. [catalog] verilmişse [lookUpScannedDrug],
+// GTIN'i uygulamayla gelen TİTCK kataloğunda arar; bulunan ad ve etken
+// madde ([catalogInfo]) ekranda formu önceden doldurur.
 
 import 'package:flutter/foundation.dart';
 
 import '../core/utils/gs1_parser.dart';
+import '../models/drug_info.dart';
 import '../models/enums/medication_source.dart';
 import '../models/medication.dart';
+import '../repositories/drug_catalog_repository.dart';
 import '../repositories/medication_repository.dart';
 
 /// Kaydetme işleminin durumu.
@@ -34,16 +40,23 @@ enum MedicationSaveStatus {
 /// Yeni bir ilaç kutusunu kaydeden ViewModel.
 class MedicationFormViewModel extends ChangeNotifier {
   /// [now] kaydın oluşturulma anını üretir; verilmezse sistem saati kullanılır.
+  /// [catalog] verilmezse karekoddan ad aranmaz.
   MedicationFormViewModel({
     required this._repository,
     required this._uid,
     this.scanData,
+    DrugCatalogRepository? catalog,
     DateTime Function()? now,
-  }) : _now = now ?? DateTime.now;
+  })  : _catalog = catalog,
+        _now = now ?? DateTime.now;
 
   final MedicationRepository _repository;
   final String _uid;
+  final DrugCatalogRepository? _catalog;
   final DateTime Function() _now;
+
+  DrugInfo? _catalogInfo;
+  bool _catalogChecked = false;
 
   /// Karekoddan okunan bilgi; ilaç elle ekleniyorsa null.
   final Gs1Data? scanData;
@@ -56,6 +69,28 @@ class MedicationFormViewModel extends ChangeNotifier {
 
   /// İlaç karekoddan mı ekleniyor.
   bool get isScanned => scanData != null;
+
+  /// Katalogda bulunan ilaç bilgisi; aranmadıysa ya da bulunamadıysa null.
+  DrugInfo? get catalogInfo => _catalogInfo;
+
+  /// Katalog araması yapıldı mı (sonuç bulunmasa da).
+  bool get catalogChecked => _catalogChecked;
+
+  /// Karekoddaki GTIN'i katalogda arar. Karekod ya da katalog yoksa bir şey
+  /// yapmaz; arama hatası "bulunamadı" sayılır (form elle doldurulabilir).
+  Future<void> lookUpScannedDrug() async {
+    final scan = scanData;
+    final catalog = _catalog;
+    if (scan == null || catalog == null || _disposed) return;
+
+    try {
+      _catalogInfo = await catalog.findByGtin(scan.gtin);
+    } catch (_) {
+      _catalogInfo = null;
+    }
+    _catalogChecked = true;
+    _notify();
+  }
 
   /// İlacı kaydeder. Sonuç [status] ile bildirilir.
   Future<void> save({

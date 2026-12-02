@@ -68,6 +68,11 @@ flutter:
   uses-material-design: true
   generate: true
 
+  # Karekoddaki GTIN'den ilaç adı bulmak için TİTCK listesinden üretilen
+  # katalog (tools/build_drug_catalog.py).
+  assets:
+    - assets/data/drug_catalog.json
+
   # To add assets to your application, add an assets section, like this:
   # assets:
   #   - images/a_dot_burr.jpeg

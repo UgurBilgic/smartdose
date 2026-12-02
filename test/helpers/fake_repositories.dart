@@ -11,9 +11,11 @@ import 'package:smartdose/core/errors/care_link_failure.dart';
 import 'package:smartdose/models/care_link.dart';
 import 'package:smartdose/models/caregiver_invite.dart';
 import 'package:smartdose/models/dose_log.dart';
+import 'package:smartdose/models/drug_info.dart';
 import 'package:smartdose/models/schedule.dart';
 import 'package:smartdose/repositories/care_link_repository.dart';
 import 'package:smartdose/repositories/dose_log_repository.dart';
+import 'package:smartdose/repositories/drug_catalog_repository.dart';
 import 'package:smartdose/repositories/schedule_repository.dart';
 
 /// Hep boş liste yayan, kaydedilen planları tutan sahte plan repository'si.
@@ -138,5 +140,21 @@ class FakeCareLinkRepository implements CareLinkRepository {
     for (final controller in controllers) {
       unawaited(controller.close());
     }
+  }
+}
+
+/// GTIN -> ilaç haritasından arayan sahte katalog.
+class FakeDrugCatalogRepository implements DrugCatalogRepository {
+  /// Kayıtlı ilaçlar (GTIN -> bilgi).
+  final Map<String, DrugInfo> items = {};
+
+  /// Doluysa findByGtin bu hatayı fırlatır.
+  Object? failure;
+
+  @override
+  Future<DrugInfo?> findByGtin(String gtin) async {
+    final error = failure;
+    if (error != null) throw error;
+    return items[gtin];
   }
 }

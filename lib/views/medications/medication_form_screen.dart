@@ -3,18 +3,22 @@
 // İlaç onay/ekleme ekranı.
 //
 // Karekoddan gelen bilgi ([scanData]) varsa GTIN, seri no ve parti no salt
-// okunur bir kartta gösterilir, son kullanma tarihi önceden doldurulur; ilaç
-// adı ve etken madde elle girilir (GTIN'den ad bulma Faz 5'te ele alınacak).
+// okunur bir kartta gösterilir, son kullanma tarihi önceden doldurulur.
+// [drugCatalog] verilmişse ilaç adı ve etken madde GTIN ile TİTCK
+// kataloğundan bulunup boş alanlara yazılır; bulunamazsa elle girilir.
 // [scanData] yoksa ekran elle ekleme formu olarak çalışır.
 //
 // Kaydetme mantığı ekranın kendi MedicationFormViewModel'indedir. Kayıt
 // başarılı olunca ekran `true` sonucuyla kapanır.
+
+import 'dart:async';
 
 import 'package:flutter/material.dart';
 
 import '../../core/utils/gs1_parser.dart';
 import '../../core/utils/validators.dart';
 import '../../l10n/app_localizations.dart';
+import '../../repositories/drug_catalog_repository.dart';
 import '../../repositories/medication_repository.dart';
 import '../../viewmodels/medication_form_viewmodel.dart';
 import '../common/localized_messages.dart';
@@ -26,6 +30,7 @@ class MedicationFormScreen extends StatefulWidget {
     required this.repository,
     required this.uid,
     this.scanData,
+    this.drugCatalog,
     this.now,
   });
 
@@ -37,6 +42,9 @@ class MedicationFormScreen extends StatefulWidget {
 
   /// Karekoddan okunan bilgi; elle eklemede null.
   final Gs1Data? scanData;
+
+  /// GTIN'den ilaç adı bulan katalog; null ise ad aranmaz.
+  final DrugCatalogRepository? drugCatalog;
 
   /// Şimdiki zamanı üretir; verilmezse sistem saati kullanılır (testler için).
   final DateTime Function()? now;
@@ -63,8 +71,25 @@ class _MedicationFormScreenState extends State<MedicationFormScreen> {
       repository: widget.repository,
       uid: widget.uid,
       scanData: widget.scanData,
+      catalog: widget.drugCatalog,
       now: widget.now,
     )..addListener(_onViewModelChanged);
+    unawaited(_viewModel.lookUpScannedDrug().then((_) => _applyCatalogInfo()));
+  }
+
+  /// Katalogda bulunan ad ve etken maddeyi, kullanıcı henüz yazmadıysa
+  /// alanlara yazar.
+  void _applyCatalogInfo() {
+    final info = _viewModel.catalogInfo;
+    if (!mounted || info == null) return;
+
+    if (_nameController.text.trim().isEmpty) {
+      _nameController.text = info.name;
+    }
+    final ingredient = info.activeIngredient;
+    if (ingredient != null && _ingredientController.text.trim().isEmpty) {
+      _ingredientController.text = ingredient;
+    }
   }
 
   @override
@@ -141,6 +166,10 @@ class _MedicationFormScreenState extends State<MedicationFormScreen> {
                       if (scan != null) ...[
                         _ScannedInfoCard(data: scan),
                         const SizedBox(height: 24),
+                      ],
+                      if (_viewModel.catalogChecked) ...[
+                        _CatalogHint(found: _viewModel.catalogInfo != null),
+                        const SizedBox(height: 16),
                       ],
                       if (status == MedicationSaveStatus.failed) ...[
                         _ErrorBox(message: l10n.medicationSaveFailed),
@@ -234,6 +263,40 @@ class _MedicationFormScreenState extends State<MedicationFormScreen> {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// Katalog aramasının sonucunu ikon ve yazıyla bildiren satır.
+class _CatalogHint extends StatelessWidget {
+  const _CatalogHint({required this.found});
+
+  /// İlaç katalogda bulundu mu.
+  final bool found;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final color =
+        found ? theme.colorScheme.primary : theme.colorScheme.onSurfaceVariant;
+
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Icon(
+          found ? Icons.auto_awesome_outlined : Icons.info_outline,
+          size: 20,
+          color: color,
+        ),
+        const SizedBox(width: 8),
+        Expanded(
+          child: Text(
+            found ? l10n.catalogPrefilled : l10n.catalogNotFound,
+            style: theme.textTheme.bodyMedium?.copyWith(color: color),
+          ),
+        ),
+      ],
     );
   }
 }

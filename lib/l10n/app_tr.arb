@@ -773,5 +773,15 @@
   "linkErrorUnknown": "Hasta eklenemedi. Lütfen tekrar dene.",
   "@linkErrorUnknown": {
     "description": "Bilinmeyen bağlantı hatasında gösterilen hata."
+  },
+
+  "catalogPrefilled": "Ad ve etken madde TİTCK ilaç listesinden dolduruldu. Kontrol et, gerekirse düzelt.",
+  "@catalogPrefilled": {
+    "description": "Karekoddaki ilaç katalogda bulunup form doldurulduğunda gösterilen bilgi."
+  },
+
+  "catalogNotFound": "Bu ilaç listede bulunamadı; adını kutudan yazabilirsin.",
+  "@catalogNotFound": {
+    "description": "Karekoddaki ilaç katalogda bulunamadığında gösterilen bilgi."
   }
 }

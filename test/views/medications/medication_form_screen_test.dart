@@ -12,8 +12,12 @@ import 'package:smartdose/core/utils/gs1_parser.dart';
 import 'package:smartdose/l10n/app_localizations.dart';
 import 'package:smartdose/models/enums/medication_source.dart';
 import 'package:smartdose/models/medication.dart';
+import 'package:smartdose/models/drug_info.dart';
+import 'package:smartdose/repositories/drug_catalog_repository.dart';
 import 'package:smartdose/repositories/medication_repository.dart';
 import 'package:smartdose/views/medications/medication_form_screen.dart';
+
+import '../../helpers/fake_repositories.dart';
 
 /// Elle yazılmış sahte ilaç repository'si.
 class _FakeMedicationRepository implements MedicationRepository {
@@ -65,7 +69,11 @@ void main() {
   });
 
   /// Formu bir önceki ekranın üstüne iter; kapanış sonucu [popResult]'a düşer.
-  Future<void> openForm(WidgetTester tester, {Gs1Data? scan}) async {
+  Future<void> openForm(
+    WidgetTester tester, {
+    Gs1Data? scan,
+    DrugCatalogRepository? catalog,
+  }) async {
     tester.view.physicalSize = const Size(800, 1600);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -87,6 +95,7 @@ void main() {
                         repository: repository,
                         uid: 'uid-1',
                         scanData: scan,
+                        drugCatalog: catalog,
                         now: () => now,
                       ),
                     ),
@@ -194,5 +203,40 @@ void main() {
     repository.saveGate!.complete();
     await tester.pumpAndSettle();
     expect(popResult, isTrue);
+  });
+
+  testWidgets('katalogda bulunan ilaç adı ve etken maddesi forma yazılır',
+      (tester) async {
+    final catalog = FakeDrugCatalogRepository()
+      ..items[gtin] = const DrugInfo(
+        name: 'PAROL 500 MG 20 TABLET',
+        activeIngredient: 'PARASETAMOL',
+      );
+    await openForm(tester, scan: scanData, catalog: catalog);
+
+    expect(find.text('PAROL 500 MG 20 TABLET'), findsOneWidget);
+    expect(find.text('PARASETAMOL'), findsOneWidget);
+    expect(
+      find.text('Ad ve etken madde TİTCK ilaç listesinden dolduruldu. '
+          'Kontrol et, gerekirse düzelt.'),
+      findsOneWidget,
+    );
+
+    await tester.tap(find.byType(FilledButton));
+    await tester.pumpAndSettle();
+    expect(repository.saved.single.name, 'PAROL 500 MG 20 TABLET');
+    expect(repository.saved.single.activeIngredient, 'PARASETAMOL');
+  });
+
+  testWidgets('katalogda olmayan ilaç için bilgi gösterilir, ad boş kalır',
+      (tester) async {
+    await openForm(tester, scan: scanData, catalog: FakeDrugCatalogRepository());
+
+    expect(
+      find.text('Bu ilaç listede bulunamadı; adını kutudan yazabilirsin.'),
+      findsOneWidget,
+    );
+    final name = tester.widget<TextFormField>(find.byType(TextFormField).at(0));
+    expect(name.controller!.text, isEmpty);
   });
 }

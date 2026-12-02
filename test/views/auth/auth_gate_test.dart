@@ -20,6 +20,7 @@ import 'package:smartdose/models/user_profile.dart';
 import 'package:smartdose/repositories/auth_repository.dart';
 import 'package:smartdose/repositories/care_link_repository.dart';
 import 'package:smartdose/repositories/dose_log_repository.dart';
+import 'package:smartdose/repositories/drug_catalog_repository.dart';
 import 'package:smartdose/repositories/medication_repository.dart';
 import 'package:smartdose/repositories/schedule_repository.dart';
 import 'package:smartdose/repositories/user_repository.dart';
@@ -171,6 +172,9 @@ void main() {
             Provider<DoseLogRepository>.value(value: FakeDoseLogRepository()),
             Provider<CareLinkRepository>.value(
               value: FakeCareLinkRepository(),
+            ),
+            Provider<DrugCatalogRepository>.value(
+              value: FakeDrugCatalogRepository(),
             ),
             ChangeNotifierProvider<AuthViewModel>.value(value: viewModel),
           ],

@@ -933,6 +933,18 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Hasta eklenemedi. Lütfen tekrar dene.'**
   String get linkErrorUnknown;
+
+  /// Karekoddaki ilaç katalogda bulunup form doldurulduğunda gösterilen bilgi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ad ve etken madde TİTCK ilaç listesinden dolduruldu. Kontrol et, gerekirse düzelt.'**
+  String get catalogPrefilled;
+
+  /// Karekoddaki ilaç katalogda bulunamadığında gösterilen bilgi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu ilaç listede bulunamadı; adını kutudan yazabilirsin.'**
+  String get catalogNotFound;
 }
 
 class _AppLocalizationsDelegate

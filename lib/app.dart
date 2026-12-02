@@ -16,6 +16,7 @@ import 'l10n/app_localizations.dart';
 import 'repositories/auth_repository.dart';
 import 'repositories/care_link_repository.dart';
 import 'repositories/dose_log_repository.dart';
+import 'repositories/drug_catalog_repository.dart';
 import 'repositories/medication_repository.dart';
 import 'repositories/schedule_repository.dart';
 import 'repositories/user_repository.dart';
@@ -33,6 +34,7 @@ class SmartDoseApp extends StatelessWidget {
     required this.scheduleRepository,
     required this.doseLogRepository,
     required this.careLinkRepository,
+    required this.drugCatalogRepository,
     this.notificationService,
   });
 
@@ -54,6 +56,9 @@ class SmartDoseApp extends StatelessWidget {
   /// Bakıcı davetleri ve hasta-bakıcı bağlantıları için repository.
   final CareLinkRepository careLinkRepository;
 
+  /// Karekoddaki GTIN'den ilaç adı bulan katalog.
+  final DrugCatalogRepository drugCatalogRepository;
+
   /// Doz hatırlatma bildirimleri; null ise bildirim planlanmaz.
   final NotificationService? notificationService;
 
@@ -65,6 +70,7 @@ class SmartDoseApp extends StatelessWidget {
         Provider<ScheduleRepository>.value(value: scheduleRepository),
         Provider<DoseLogRepository>.value(value: doseLogRepository),
         Provider<CareLinkRepository>.value(value: careLinkRepository),
+        Provider<DrugCatalogRepository>.value(value: drugCatalogRepository),
         ChangeNotifierProvider<AuthViewModel>(
           // Oturum olaylarını uygulama açılır açılmaz dinlemeye başlasın.
           lazy: false,

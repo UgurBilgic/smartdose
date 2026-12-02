@@ -479,4 +479,12 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get linkErrorUnknown => 'Hasta eklenemedi. Lütfen tekrar dene.';
+
+  @override
+  String get catalogPrefilled =>
+      'Ad ve etken madde TİTCK ilaç listesinden dolduruldu. Kontrol et, gerekirse düzelt.';
+
+  @override
+  String get catalogNotFound =>
+      'Bu ilaç listede bulunamadı; adını kutudan yazabilirsin.';
 }

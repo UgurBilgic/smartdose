@@ -28,6 +28,7 @@ import 'package:provider/provider.dart';
 import '../../l10n/app_localizations.dart';
 import '../../repositories/care_link_repository.dart';
 import '../../repositories/dose_log_repository.dart';
+import '../../repositories/drug_catalog_repository.dart';
 import '../../repositories/medication_repository.dart';
 import '../../repositories/schedule_repository.dart';
 import '../../services/notification_service.dart';
@@ -48,6 +49,7 @@ class PatientShell extends StatefulWidget {
     required this.doseLogRepository,
     required this.uid,
     this.careLinkRepository,
+    this.drugCatalog,
     this.patientName,
     this.notificationService,
     this.scannerBuilder,
@@ -69,6 +71,9 @@ class PatientShell extends StatefulWidget {
 
   /// Bakıcı davetlerinin yazıldığı repository; null ise davet düğmesi yok.
   final CareLinkRepository? careLinkRepository;
+
+  /// Karekoddan ilaç adı bulan katalog; null ise ad aranmaz.
+  final DrugCatalogRepository? drugCatalog;
 
   /// Bakıcının listesinde görünecek hasta adı; null ise davet düğmesi yok.
   final String? patientName;
@@ -194,6 +199,7 @@ class _PatientShellState extends State<PatientShell> {
             repository: widget.medicationRepository,
             scheduleRepository: widget.scheduleRepository,
             uid: widget.uid,
+            drugCatalog: widget.drugCatalog,
             scannerBuilder: widget.scannerBuilder,
             now: widget.now,
           ),

@@ -10,6 +10,7 @@ import 'package:flutter/widgets.dart';
 
 import 'app.dart';
 import 'firebase_options.dart';
+import 'repositories/asset_drug_catalog_repository.dart';
 import 'repositories/auth_repository_impl.dart';
 import 'repositories/firestore_care_link_repository.dart';
 import 'repositories/firestore_dose_log_repository.dart';
@@ -38,6 +39,7 @@ Future<void> main() async {
       scheduleRepository: FirestoreScheduleRepository(),
       doseLogRepository: FirestoreDoseLogRepository(),
       careLinkRepository: FirestoreCareLinkRepository(),
+      drugCatalogRepository: AssetDrugCatalogRepository(),
       notificationService: LocalNotificationService(),
     ),
   );

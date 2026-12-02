@@ -27,6 +27,7 @@ import '../../core/utils/interaction_checker.dart';
 import '../../l10n/app_localizations.dart';
 import '../../models/drug_interaction.dart';
 import '../../models/medication.dart';
+import '../../repositories/drug_catalog_repository.dart';
 import '../../repositories/medication_repository.dart';
 import '../../repositories/schedule_repository.dart';
 import '../../viewmodels/medication_list_viewmodel.dart';
@@ -57,6 +58,7 @@ class MedicationListScreen extends StatefulWidget {
     required this.repository,
     required this.scheduleRepository,
     required this.uid,
+    this.drugCatalog,
     this.scannerBuilder,
     this.now,
   });
@@ -69,6 +71,9 @@ class MedicationListScreen extends StatefulWidget {
 
   /// İlaçların sahibi olan kullanıcının kimliği.
   final String uid;
+
+  /// Karekoddan ilaç adı bulan katalog; null ise ad aranmaz.
+  final DrugCatalogRepository? drugCatalog;
 
   /// Tarama ekranındaki kamera görüntüsü; verilmezse gerçek kamera kullanılır.
   final ScannerBuilder? scannerBuilder;
@@ -114,6 +119,7 @@ class _MedicationListScreenState extends State<MedicationListScreen> {
                   repository: widget.repository,
                   uid: widget.uid,
                   scanData: data,
+                  drugCatalog: widget.drugCatalog,
                   now: widget.now,
                 ),
               ),
